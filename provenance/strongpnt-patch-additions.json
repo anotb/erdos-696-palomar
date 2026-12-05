@@ -1,0 +1,42 @@
+{
+  "patch_url": "https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/patches/StrongPNT-lean4341.patch",
+  "patch_sha256_lf": "2cac5cbef22987314f9293bebcf243d0a3341caaf0227925d1f8d4c31be924d7",
+  "license": "OpenAI Apache-2.0 patch additions; no license asserted for upstream StrongPNT",
+  "files": [
+    {
+      "module": "StrongPNT.Erdos970.PNT1_ComplexAnalysis",
+      "new_file": true,
+      "original_sha256_lf": "084bed65b3ddf503d70e4bca28529e65242564999477524d0e48ded209c358cc"
+    },
+    {
+      "module": "StrongPNT.Erdos970.PNT2_LogDerivative",
+      "new_file": true,
+      "original_sha256_lf": "f44c8df573d3c3bc99b1920673a43a0c09089f102a5cb4a09443eebd086f3a0a"
+    },
+    {
+      "module": "StrongPNT.Erdos970.PNT3_RiemannZeta",
+      "new_file": true,
+      "original_sha256_lf": "fb916e3b714f3812c6139b6d5c768194617ad1b68696ffb64a54600c4e1dfbdc"
+    },
+    {
+      "module": "StrongPNT.Erdos970.PNT4_ZeroFreeRegion",
+      "new_file": true,
+      "original_sha256_lf": "d78468b958ee230032a3e69ba66703bf855feeef3053b2f9200d7c679c3c7e93"
+    },
+    {
+      "module": "StrongPNT.Erdos970.PNT5_Strong",
+      "new_file": true,
+      "original_sha256_lf": "ad8793231c89ee13bf5dcf5263c42b184e31bfc38d696a2c22138a366f875386"
+    },
+    {
+      "module": "StrongPNT.Erdos970.Z0",
+      "new_file": true,
+      "original_sha256_lf": "9590650aa50138c93dc7dcd7ee014c82a25c77bf410b3d99eea374449b11eb52"
+    },
+    {
+      "module": "StrongPNT.Erdos970.ZetaZeroFree",
+      "new_file": true,
+      "original_sha256_lf": "07a7a93d1121bed8e2c111437ae0c1bf5e584dc3c956e8d1b0dccd1a9afa13c1"
+    }
+  ]
+}

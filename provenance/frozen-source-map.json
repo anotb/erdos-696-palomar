@@ -1,0 +1,128 @@
+{
+  "frozen_package": "696-clean",
+  "frozen_source_manifest_sha256": "97f9ca66ec447dd93b860bb1932c92db5767410282937fcd7ae7a5b7bd02a3a7",
+  "formal_conjectures_commit": "7db2ea3b91bfbd0ab620215163e6c488bbb916d5",
+  "turturean_commit": "4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3",
+  "files": [
+    {
+      "source": "proof/BrunTitchmarshAdapter.lean",
+      "destination": "BrunTitchmarshAdapter.lean",
+      "frozen_sha256": "cf6ade0a5abd2db642c9ec3ac168a95053dc4fdc92367f58283849443ed7508e",
+      "frozen_sha256_lf": "42839ca047d25cd9d09e8875c0e2f577bb1d3b884c40e1ba602b189b7e3db0aa",
+      "packaged_sha256_lf": "3f7ecc5f7872cde3e77bbd2bd1b6892c10c2b1eb52fae7776c7a0a741c7b1e42",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/Challenge696.lean",
+      "destination": "Challenge.lean",
+      "frozen_sha256": "447c71ac31dd20b325ea72336765bb6de1607c348c7f4be59022afe7613c98d3",
+      "frozen_sha256_lf": "d4b03bdeb8208b16b034ebe6ec3f319640c7a543834c66c396044726cfa1a489",
+      "packaged_sha256_lf": "64eeeeb3042dd4c305318f096e47702c00d6cae80ea6dc48a3f3bd130f9e025b",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/DefinitionBridge.lean",
+      "destination": "DefinitionBridge.lean",
+      "frozen_sha256": "69005e48449c7e9011c9a58085f24ca8497ca209b1da1e989071294d8e8adeb9",
+      "frozen_sha256_lf": "c7dfaa6ed9cba6863ea1f07965d8eb827d32773f42576bd6f189ac0bc7ba03b4",
+      "packaged_sha256_lf": "b930b95d92ac7ee96d2ba020e621d81512ebe8aabf7a3dc625086316daa6d703",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/DensityTransport.lean",
+      "destination": "DensityTransport.lean",
+      "frozen_sha256": "d8a15398140dd86294bd5bf7b54c79b2fafcba40a70af8499229633c1675ee3f",
+      "frozen_sha256_lf": "f8bab89e68dc505842e36c3e49b034ef00fab4bf1df935508090971b5585b4a7",
+      "packaged_sha256_lf": "b45fc21d7e8b2292d262c8f4f2fb3ee415d4060c655711aded1b7b454e872dbf",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/Erdos696/AnalyticHelpers.lean",
+      "destination": "Erdos696/AnalyticHelpers.lean",
+      "frozen_sha256": "9bd824428ecbeff6695ba65aa62b1cd23704544d4927b9d60cc2c2e25a95da4f",
+      "frozen_sha256_lf": "7974e319e781eb755572a81e16ddd1e3c8ed197308dad41d48e09588f45439f8",
+      "packaged_sha256_lf": "291a1cfaabd15498c8ad54a08cdb1a49e669d85ce4005410612e055397b83294",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/Erdos696/Defs.lean",
+      "destination": "Erdos696/Defs.lean",
+      "frozen_sha256": "919d5136037e82a266c4e2dac5d9c8edb4c4bf39abe0a9c45c144316bd300a90",
+      "frozen_sha256_lf": "32c00a1bca4a0145cd0e1b613431e3cc2e72284cd59c315eb884a0ca6d628b01",
+      "packaged_sha256_lf": "24e830d4d545ae7c3846b575cbd5a766ddf9eae17f8dbfc73474c13bbb81bd23",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/Erdos696/LowerBoundLittleH.lean",
+      "destination": "Erdos696/LowerBoundLittleH.lean",
+      "frozen_sha256": "fdbac97a0abb35778b4b67bb8d68c9a056627ed904fae7d624e7a4d97bb854ec",
+      "frozen_sha256_lf": "7bdf85334e557191bd2e0d0aad327ba953d481bf55f99bd2873a1b4258990398",
+      "packaged_sha256_lf": "4455deb4852cd1f88c88c5b4fbf044af5d72e8f7077114cd4dc51b90e3b8c8ce",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/Erdos696/Tower.lean",
+      "destination": "Erdos696/Tower.lean",
+      "frozen_sha256": "e2f8526cd7f45857d50e2a2075a848bd67d03507c16cffbed297c68dd6d99082",
+      "frozen_sha256_lf": "6d02d3d184d0839be625ff1c8d690d509bcddb4014f706107a74e2d38ca0f49c",
+      "packaged_sha256_lf": "b8d65e3cad4b177942084c6b877a97b899cade5538ec1533b0f7d0b7f40a9f30",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/Erdos696/UpperBoundH.lean",
+      "destination": "Erdos696/UpperBoundH.lean",
+      "frozen_sha256": "3be590d1aa92931e24f5ba49fae239b6217f46a85a72b95c3b2f3b3b66ff3408",
+      "frozen_sha256_lf": "2859aaa617944ed388c598fa1a9581b782f4ffc2dd507bb4af3e6cbe5fed4299",
+      "packaged_sha256_lf": "91a35d6d0eb79e10b1b490e4f3af3dc7e11a7818b8fe3f10e54c010d18089371",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/MainDisproof.lean",
+      "destination": "MainDisproof.lean",
+      "frozen_sha256": "a1afb5b7870683d8650e6d8806fbf3d501f1b9acf947d015b1060491fd9f902b",
+      "frozen_sha256_lf": "4b52aa7b1f30567c7cf47d5a1f74cef4c16fda8239bbb9e376c502fc02f5918c",
+      "packaged_sha256_lf": "ab72f5c625b1b4a40fe436a426b8d334650747abcfd6492f8bccba1c24d12a38",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/MertensAdapter.lean",
+      "destination": "MertensAdapter.lean",
+      "frozen_sha256": "305a24e5be7654c360dfe75a7f46259033e058ba8047ad5a01736a02eb90583e",
+      "frozen_sha256_lf": "ad2427ec09eefffbd2b66dccd7358b57a9936de643af06a84bb20672ddb638fd",
+      "packaged_sha256_lf": "29e6da41b8a5584a3b42f6fcd388e9ca848fe21696e911d3a56b0481336aa31c",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/PrimeCountingAdapter.lean",
+      "destination": "PrimeCountingAdapter.lean",
+      "frozen_sha256": "dc95477bee86dbccd1d86f6d3eef69a0267f7aaae87b50135e8a384a62961108",
+      "frozen_sha256_lf": "2a84ec302b89234f12b823f2c931f4eb339e595aff8c54ad5faa9163dbce54b6",
+      "packaged_sha256_lf": "e45cde57f8e0fc8323523548a8cf1112b530c7da5f06cab310505614a1308b1d",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/PrimeSuccessor.lean",
+      "destination": "PrimeSuccessor.lean",
+      "frozen_sha256": "39d2f137efea7f58de46ef68ffb7b0274b1d8bfa550a4188d33c4dc6c47d0023",
+      "frozen_sha256_lf": "4106c5f2ac1e98bf39c6f0464e72c4c0a94fb7dc6acdeda48689e3ac9e46c376",
+      "packaged_sha256_lf": "d77c84cf0b97d5ca029d13f91994ee3e3865d4231449cf16c74d0122f8e1ca54",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/ReciprocalSW.lean",
+      "destination": "ReciprocalSW.lean",
+      "frozen_sha256": "b2ed26fac45ced55557cbacbf30e7edc29fc4e9543484a0a3158425195bd9799",
+      "frozen_sha256_lf": "b07d1955119cade0f4a12f57e800e7aa7e3226ed6220bf98f4d470f0c02194b7",
+      "packaged_sha256_lf": "7d1494058c6e08cdadacd55e683d6f19bd049f0c43e8653a39f92732e760a721",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    },
+    {
+      "source": "proof/SiegelWalfiszAdapter.lean",
+      "destination": "SiegelWalfiszAdapter.lean",
+      "frozen_sha256": "ec0a5db260f7a9e5b7dd7700cb5a3b42d2a22f173c9ebbb857c5e7542ed825f0",
+      "frozen_sha256_lf": "f2d71254e3091fb0c2bec858de6b28c071fffdd9052b6eb88dc60376273f367a",
+      "packaged_sha256_lf": "7f6729271eeaa85acc4570e4faf5bcd45afc7f0eff9fe218c6336b2857d71ece",
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+    }
+  ]
+}

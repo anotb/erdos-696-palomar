@@ -1,0 +1,19 @@
+The seven vendored StrongPNT/Erdos970 Lean files are new-file additions in
+OpenAI math's patch lean/patches/StrongPNT-lean4341.patch at commit
+fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb. They are distributed as those
+OpenAI Apache-2.0 patch additions, with the module-system compatibility port
+recorded in the provenance files. The applicable license is preserved in
+../OAI/LICENSE. This notice does not assert a license for the upstream
+StrongPNT repository, which has no license file at the pinned base commit.
+
+Source lineage credit: the README of math-inc/strongpnt at commit
+2f5835c322314f55f1026ec2f139d704b7c45c69 credits Math Inc.'s Gauss
+autoformalization agent with human supervision, and identifies reused
+definitions and proofs from PrimeNumberTheoremAnd. Those project credits
+are retained here as provenance, not as a claim that the seven patch files
+themselves contain copyright headers or a separate upstream license.
+
+Source README:
+https://github.com/math-inc/strongpnt/blob/2f5835c322314f55f1026ec2f139d704b7c45c69/README.md
+OpenAI patch:
+https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/patches/StrongPNT-lean4341.patch

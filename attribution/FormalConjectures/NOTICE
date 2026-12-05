@@ -1,0 +1,13 @@
+Copyright 2025, 2026 The Formal Conjectures Authors.
+
+The definitions and problem statement used here come from
+google-deepmind/formal-conjectures at commit
+7db2ea3b91bfbd0ab620215163e6c488bbb916d5:
+  FormalConjectures/ErdosProblems/696.lean
+  FormalConjecturesForMathlib/Data/Set/Density.lean
+
+They are licensed under the Apache License, Version 2.0. The accompanying
+LICENSE preserves the repository's license text. No author endorsement is
+implied. Packaging, imports and proof adapters were modified by Rahil Banthia
+with AI assistance; the five external definition bodies and the target
+statement remain unchanged.

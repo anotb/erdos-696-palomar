@@ -1,0 +1,283 @@
+--- a/OAI/NumberTheory/Jacobsthal/Estimates/PairCollisionCount.lean
++++ b/OAI/NumberTheory/Jacobsthal/Estimates/PairCollisionCount.lean
+@@ -181,7 +181,7 @@
+ 
+ variable {R : Type*} [CommRing R]
+ 
+-private theorem shift_mul_inverse (u : Rˣ) (t : R) (ht : t^2 = 0) :
++theorem shift_mul_inverse (u : Rˣ) (t : R) (ht : t^2 = 0) :
+     ((u : R) + t) * ((↑u⁻¹ : R) - t * (↑u⁻¹ : R)^2) = 1 := by
+   calc
+     _ = (u : R) * ↑u⁻¹ + t * ↑u⁻¹ * (1 - (u : R) * ↑u⁻¹) -
+--- a/OAI/NumberTheory/Jacobsthal/Estimates/ScalarErrorBudget.lean
++++ b/OAI/NumberTheory/Jacobsthal/Estimates/ScalarErrorBudget.lean
+@@ -176,7 +176,7 @@
+       ((j.val : ZMod (H*T))*(u : ZMod (H*T))) =
+       j*(ZMod.unitsMap (dvd_mul_left T H) u : ZMod T) := by
+     simp only [map_mul, map_natCast, ZMod.natCast_zmod_val,
+-      ErdosKloosterman.PrimePower.reduction, ZMod.unitsMap_def, Units.coe_map, MonoidHom.coe_coe]
++      ErdosKloosterman.PrimePower.reduction, ZMod.unitsMap_def, Units.coe_map, MonoidHom.coe_ofClass]
+   rw [hred]
+   have hc : ZMod.stdAddChar (-j*(a : ZMod T)) *
+       ZMod.stdAddChar (j*(ZMod.unitsMap (dvd_mul_left T H) u : ZMod T)) =
+--- a/OAI/NumberTheory/Jacobsthal/Paths/FiniteHistorySupport.lean
++++ b/OAI/NumberTheory/Jacobsthal/Paths/FiniteHistorySupport.lean
+@@ -273,7 +273,11 @@
+   congr 1
+   ext t
+   simp
+-  rfl
++  constructor
++  · rintro ⟨u, rfl⟩
++    exact u.property
++  · intro ht
++    exact ⟨⟨t, ht⟩, rfl⟩
+ 
+ instance oddToEven_isMarkovKernel : IsMarkovKernel oddToEven := by
+   apply Kernel.IsMarkovKernel.comapRight
+@@ -285,7 +289,11 @@
+   congr 1
+   ext t
+   simp
+-  rfl
++  constructor
++  · rintro ⟨u, rfl⟩
++    exact u.property
++  · intro ht
++    exact ⟨⟨t, ht⟩, rfl⟩
+ 
+ noncomputable def evenBranch : Kernel EvenState State := evenToOdd.map Sum.inr
+ noncomputable def oddBranch : Kernel OddState State := oddToEven.map Sum.inl
+@@ -484,7 +492,7 @@
+     MeasurableEquiv.coe_mk, Equiv.coe_fn_mk]
+   split_ifs <;> simp
+ 
+-private theorem last_measurable_for_comap {X : Type*} [MeasurableSpace X] (n : ℕ) :
++theorem last_measurable_for_comap {X : Type*} [MeasurableSpace X] (n : ℕ) :
+     Measurable (last (X := X) n) := measurable_pi_apply _
+ 
+ noncomputable def pastKernel {X : Type*} [MeasurableSpace X]
+--- a/OAI/NumberTheory/Jacobsthal/Probability/MarkedVisitGeometry.lean
++++ b/OAI/NumberTheory/Jacobsthal/Probability/MarkedVisitGeometry.lean
+@@ -69,7 +69,8 @@
+ theorem pairedDraws_regeneration (s : OddState) (hs : s.1 ≤ 3) :
+     pairedDraws s = pairedDraws regenerationState := by
+   have hf : oddToEven s = oddToEven regenerationState := by
+-    rw [oddToEven, Kernel.comapRight_apply, Kernel.comapRight_apply, oddKernel_regeneration s hs]
++    rw [oddToEven]
++    erw [Kernel.comapRight_apply, Kernel.comapRight_apply, oddKernel_regeneration s hs]
+   ext B hB
+   rw [pairedDraws, Kernel.compProd_apply hB, Kernel.compProd_apply hB]
+   change (∫⁻ t : EvenState, evenToOdd t (Prod.mk t ⁻¹' B) ∂oddToEven s) =
+--- a/OAI/NumberTheory/Jacobsthal/Renewal/RegenerationDrift.lean
++++ b/OAI/NumberTheory/Jacobsthal/Renewal/RegenerationDrift.lean
+@@ -130,8 +130,8 @@
+ theorem stateKernel_regeneration (s : OddState) (hs : s.1 ≤ 3) :
+     stateKernel (.inr s) = stateKernel (.inr regenerationState) := by
+   change oddBranch s = oddBranch regenerationState
+-  rw [oddBranch, Kernel.map_apply _ measurable_inl, Kernel.map_apply _ measurable_inl,
+-    oddToEven, Kernel.comapRight_apply, Kernel.comapRight_apply, oddKernel_regeneration s hs]
++  rw [oddBranch, Kernel.map_apply _ measurable_inl, Kernel.map_apply _ measurable_inl, oddToEven]
++  erw [Kernel.comapRight_apply, Kernel.comapRight_apply, oddKernel_regeneration s hs]
+ 
+ theorem costKernel_regeneration (s : OddState) (hs : s.1 ≤ 3) (T : ℝ) :
+     costKernel (.inr s, T) = costKernel (.inr regenerationState, T) := by
+--- a/OAI/NumberTheory/Jacobsthal/Renewal/RegenerativeOddOccupation.lean
++++ b/OAI/NumberTheory/Jacobsthal/Renewal/RegenerativeOddOccupation.lean
+@@ -92,7 +92,8 @@
+ 
+ theorem odd_draw_common {s : OddState} (hs : s ∈ pairedRegeneration) :
+     oddToEven s = oddToEven regenerationState := by
+-  rw [oddToEven, Kernel.comapRight_apply, Kernel.comapRight_apply,
++  rw [oddToEven]
++  erw [Kernel.comapRight_apply, Kernel.comapRight_apply,
+     oddKernel_regeneration s hs]
+ 
+ theorem paired_common {s : OddState} (hs : s ∈ pairedRegeneration) :
+--- a/OAI/NumberTheory/Jacobsthal/Siegel/ConeMap.lean
++++ b/OAI/NumberTheory/Jacobsthal/Siegel/ConeMap.lean
+@@ -166,18 +166,18 @@
+ local notation "𝒰" => Localization.Away (X (none : Option σ) : 𝒮)
+ local notation "𝒱" => Localization.Away (Polynomial.X : Polynomial 𝒜)
+ 
+-private noncomputable def coneAwayForward : 𝒰 →ₐ[K] 𝒱 :=
++noncomputable def coneAwayForward : 𝒰 →ₐ[K] 𝒱 :=
+   IsLocalization.Away.liftAlgHom (X none)
+     (f := (IsScalarTower.toAlgHom K (Polynomial 𝒜) 𝒱).comp conePolynomialMap) (by
+       change IsUnit (algebraMap (Polynomial 𝒜) 𝒱 (conePolynomialMap (X none)))
+       rw [conePolynomialMap_X_none]
+       exact IsLocalization.Away.algebraMap_isUnit (S := 𝒱) (Polynomial.X : Polynomial 𝒜))
+ 
+-private noncomputable def coneAwayInverseCoefficients : 𝒜 →ₐ[K] 𝒰 :=
++noncomputable def coneAwayInverseCoefficients : 𝒜 →ₐ[K] 𝒰 :=
+   MvPolynomial.aeval (fun i => algebraMap 𝒮 𝒰 (X (some i)) *
+     IsLocalization.Away.invSelf (S := 𝒰) (X (none : Option σ) : 𝒮))
+ 
+-private noncomputable def coneAwayBackward : 𝒱 →ₐ[K] 𝒰 :=
++noncomputable def coneAwayBackward : 𝒱 →ₐ[K] 𝒰 :=
+   IsLocalization.Away.liftAlgHom Polynomial.X
+     (f := Polynomial.aevalTower coneAwayInverseCoefficients (algebraMap 𝒮 𝒰 (X none))) (by
+       rw [Polynomial.aevalTower_X]
+@@ -203,7 +203,7 @@
+   rw [map_mul, map_one, coneAwayForward_algebraMap, conePolynomialMap_X_none] at h
+   exact h
+ 
+-private theorem coneAwayForward_comp_backward :
++theorem coneAwayForward_comp_backward :
+     (coneAwayForward : 𝒰 →ₐ[K] 𝒱).comp coneAwayBackward = AlgHom.id K 𝒱 := by
+   apply IsLocalization.algHom_ext (Submonoid.powers (Polynomial.X : Polynomial 𝒜))
+   apply Polynomial.algHom_ext'
+@@ -223,7 +223,7 @@
+     rw [coneAwayBackward_algebraMap, Polynomial.aevalTower_X,
+       coneAwayForward_algebraMap, conePolynomialMap_X_none]
+ 
+-private theorem coneAwayBackward_comp_forward :
++theorem coneAwayBackward_comp_forward :
+     (coneAwayBackward : 𝒱 →ₐ[K] 𝒰).comp coneAwayForward = AlgHom.id K 𝒰 := by
+   apply IsLocalization.algHom_ext (Submonoid.powers (X (none : Option σ) : 𝒮))
+   ext i
+@@ -274,7 +274,7 @@
+         conePolynomialMap := rfl
+     _ = _ := by rw [Polynomial.ker_mapRingHom, Ideal.mk_ker]
+ 
+-private theorem polynomial_X_powers_disjoint (p : Ideal (MvPolynomial σ K)) [p.IsPrime] :
++theorem polynomial_X_powers_disjoint (p : Ideal (MvPolynomial σ K)) [p.IsPrime] :
+     Disjoint ((Submonoid.powers (Polynomial.X : Polynomial (MvPolynomial σ K))) :
+       Set (Polynomial (MvPolynomial σ K)))
+       ((p.map Polynomial.C : Ideal (Polynomial (MvPolynomial σ K))) :
+--- a/OAI/NumberTheory/Jacobsthal/Siegel/LocalQuotientEquiv.lean
++++ b/OAI/NumberTheory/Jacobsthal/Siegel/LocalQuotientEquiv.lean
+@@ -112,16 +112,16 @@
+     letI : CommRing (Localization.AtPrime
+       (p.comap (MvPolynomial.map (σ := σ) (evalRingHom a)))) := inferInstance
+     (Localization.AtPrime (p.comap (MvPolynomial.map (σ := σ) (evalRingHom a))) ⧸
+-      (Ideal.span {algebraMap (MvPolynomial σ R[X])
++      (Ideal.span {(algebraMap (MvPolynomial σ R[X])
+         (Localization.AtPrime (p.comap (MvPolynomial.map (σ := σ) (evalRingHom a))))
+-          (MvPolynomial.C (σ := σ) (X - C a))} :
++          (MvPolynomial.C (σ := σ) (X - C a)))} :
+         Ideal (Localization.AtPrime (p.comap (MvPolynomial.map (σ := σ) (evalRingHom a))))))
+           ≃ₐ[R] Localization.AtPrime p := by
+   letI : CommRing (Localization.AtPrime
+     (p.comap (MvPolynomial.map (σ := σ) (evalRingHom a)))) := inferInstance
+-  have h : (Ideal.span {algebraMap (MvPolynomial σ R[X])
++  have h : (Ideal.span {(algebraMap (MvPolynomial σ R[X])
+       (Localization.AtPrime (p.comap (MvPolynomial.map (σ := σ) (evalRingHom a))))
+-        (MvPolynomial.C (σ := σ) (X - C a))} :
++        (MvPolynomial.C (σ := σ) (X - C a)))} :
+           Ideal (Localization.AtPrime (p.comap (MvPolynomial.map (σ := σ) (evalRingHom a))))) =
+       (RingHom.ker (MvPolynomial.map (σ := σ) (evalRingHom a))).map
+         (algebraMap (MvPolynomial σ R[X])
+--- a/OAI/NumberTheory/Jacobsthal/Siegel/LogarithmicForm.lean
++++ b/OAI/NumberTheory/Jacobsthal/Siegel/LogarithmicForm.lean
+@@ -352,7 +352,7 @@
+       Module.finrank K V - Module.finrank K T := by
+   have hs : LinearMap.range (T.mkQ.domRestrict (LinearMap.ker ω)) = ⊤ := by
+     rw [LinearMap.range_domRestrict, Submodule.map_mkQ_eq_top]
+-    obtain ⟨x, hxT, hxω⟩ := SetLike.not_le_iff_exists.mp h
++    obtain ⟨x, hxT, hxω⟩ := IsConcreteLE.not_le_iff_exists.mp h
+     apply top_unique
+     rw [← LinearMap.span_singleton_sup_ker_eq_top ω hxω]
+     exact sup_le_sup_right ((Submodule.span_singleton_le_iff_mem _ _).mpr hxT) _
+--- a/OAI/NumberTheory/Jacobsthal/Siegel/MonicSMulRegularQuotientMapC.lean
++++ b/OAI/NumberTheory/Jacobsthal/Siegel/MonicSMulRegularQuotientMapC.lean
+@@ -325,7 +325,7 @@
+       have hn : ¬ J ⊓ (s.erase P).inf id ≤ P := by
+         rw [(hp P hP).inf_le]
+         exact not_or.mpr ⟨hJ, hi⟩
+-      obtain ⟨b, hb, hbp⟩ := SetLike.not_le_iff_exists.mp hn
++      obtain ⟨b, hb, hbp⟩ := IsConcreteLE.not_le_iff_exists.mp hn
+       refine ⟨b, hb.1, ?_, (fun _ => hbp), (fun h => (h ha).elim)⟩
+       intro Q hQ hQP
+       exact (Finset.inf_le (f := id) (Finset.mem_erase.mpr ⟨hQP, hQ⟩)) hb.2
+--- a/OAI/NumberTheory/Jacobsthal/Siegel/ResidueTensorQuotientAlgEquiv.lean
++++ b/OAI/NumberTheory/Jacobsthal/Siegel/ResidueTensorQuotientAlgEquiv.lean
+@@ -278,8 +278,8 @@
+   intro S
+   letI : CommRing S := inferInstance
+   have he := quotientFamilySpecializationAlgEquiv
+-    (Ideal.span {algebraMap (MvPolynomial σ K[X]) S
+-      (MvPolynomial.C (σ := σ) (Polynomial.X - Polynomial.C (0 : K)))} : Ideal S)
++    (Ideal.span {(algebraMap (MvPolynomial σ K[X]) S
++      (MvPolynomial.C (σ := σ) (Polynomial.X - Polynomial.C (0 : K))))} : Ideal S)
+     (mvPolynomialLocalQuotientAlgEquiv p (0 : K))
+     (fun i => algebraMap (MvPolynomial σ K[X]) S (polynomialDeformation f d i))
+     (fun i => algebraMap (MvPolynomial σ K) (Localization.AtPrime p) (f i))
+@@ -340,8 +340,8 @@
+         rfl
+   let e : (B ⧸ Ideal.span {algebraMap A B t}) ≃ₐ[K] L := by
+     have hJ : (Ideal.span {algebraMap A B t} : Ideal B) =
+-        (Ideal.span {algebraMap (MvPolynomial (Fin h) K[X]) S
+-          (MvPolynomial.C (σ := Fin h) (Polynomial.X - Polynomial.C (0 : K)))} : Ideal S).map
++        (Ideal.span {(algebraMap (MvPolynomial (Fin h) K[X]) S
++          (MvPolynomial.C (σ := Fin h) (Polynomial.X - Polynomial.C (0 : K))))} : Ideal S).map
+             (Ideal.Quotient.mk J) := by
+       rw [Ideal.map_span, Set.image_singleton]
+       congr 1
+--- a/OAI/NumberTheory/Jacobsthal/Siegel/SqrtPairFrobeniusDirections.lean
++++ b/OAI/NumberTheory/Jacobsthal/Siegel/SqrtPairFrobeniusDirections.lean
+@@ -330,7 +330,7 @@
+     rw [← Units.val_inj, Units.val_one, ZMod.unitsMap_def, Units.coe_map] at hu
+     have hcast : ZMod.castHom hd (ZMod (8 * m)) u.val =
+         ((u.val.val : ℤ) : ZMod (8 * m)) := by simp
+-    rwa [MonoidHom.coe_coe, hcast, ← Int.cast_one, eq_comm,
++    rwa [MonoidHom.coe_ofClass, hcast, ← Int.cast_one, eq_comm,
+       ZMod.intCast_eq_intCast_iff_dvd_sub] at hu
+   obtain ⟨k, hk⟩ := hval
+   have huval : u.val = 1 + (8 * m : ZMod (16 * m)) * (k : ZMod (16 * m)) := by
+--- a/OAI/NumberTheory/Jacobsthal/Sieve/EulerProductRatio.lean
++++ b/OAI/NumberTheory/Jacobsthal/Sieve/EulerProductRatio.lean
+@@ -100,6 +100,7 @@
+   have hh := congrArg (ZMod.castHom htM (ZMod t)) (ZMod.natCast_zmod_val (n : ZMod M))
+   simpa only [map_natCast,map_intCast] using hh
+ 
++set_option maxHeartbeats 1000000 in
+ theorem int_mem_primeResidueSet (P : Finset ℕ) (hP : ∀ p ∈ P,p.Prime)
+     (E : ∀ p : ℕ,Finset (ZMod p)) (n : ℤ) :
+     (n : ZMod (∏ p ∈ P,p)) ∈ primeResidueSet P hP E ↔ ∀ p ∈ P,(n : ZMod p) ∈ E p := by
+--- a/PrimeNumberTheoremAnd/Erdos970/Tactic/AdditiveCombination.lean
++++ b/PrimeNumberTheoremAnd/Erdos970/Tactic/AdditiveCombination.lean
+@@ -20,7 +20,7 @@
+ theorem smul_pf [SMul α β] {a₁ b₁ : α} (p₁ : (a₁ : α) = b₁) {a₂ b₂ : β} (p₂ : a₂ = b₂) :
+     a₁ • a₂ = b₁ • b₂ := p₁ ▸ p₂ ▸ rfl
+ 
+-partial def expandAdditiveCombo (ty : Expr) (stx : Syntax.Term) : TermElabM Expanded := withRef stx do
++meta partial def expandAdditiveCombo (ty : Expr) (stx : Syntax.Term) : TermElabM Expanded := withRef stx do
+   match stx with
+   | `(($e)) => expandLinearCombo ty e
+   | `($e₁ + $e₂) => do
+@@ -59,7 +59,7 @@
+       else
+         .const <$> c.toSyntax
+ 
+-def elabAdditiveCombination (tk : Syntax)
++meta def elabAdditiveCombination (tk : Syntax)
+     (norm? : Option Syntax.Tactic) (exp? : Option Syntax.NumLit) (input : Option Syntax.Term)
+     (twoGoals := false) : Tactic.TacticM Unit := Tactic.withMainContext do
+   let some (ty, _) := (← (← Tactic.getMainGoal).getType').eq? |
+--- a/StrongPNT/Erdos970/PNT1_ComplexAnalysis.lean
++++ b/StrongPNT/Erdos970/PNT1_ComplexAnalysis.lean
+@@ -177,9 +177,7 @@
+   exact real_part_lower_bound3 w M hM h
+ 
+ lemma lem_abspos (z : ℂ) : z ≠ 0 → norm z > 0 := by
+-  intro h_ne_zero
+-  apply Real.sqrt_pos.mpr
+-  exact Complex.normSq_pos.mpr h_ne_zero
++  exact norm_pos_iff.mpr
+ 
+ lemma lem_real_part_lower_bound5 (w : ℂ) (M : ℝ) (hM : M > 0) (h : w.re ≤ M) : norm (2 * M - w) > 0 := by
+   apply lem_abspos
+--- a/StrongPNT/Erdos970/PNT5_Strong.lean
++++ b/StrongPNT/Erdos970/PNT5_Strong.lean
+@@ -3410,9 +3410,7 @@
+           SmoothedChebyshevIntegrand SmoothingF ε X (↑σ - ↑T * I)‖ ≤
+           C' * X / (ε * T) * |1 + (Real.log X)⁻¹ - σ₁| := by
+         refine intervalIntegral.norm_integral_le_of_norm_le_const ?_
+-        convert this using 3
+-        apply uIoc_of_le
+-        exact interval_length_nonneg
++        simpa only [uIoc_of_le interval_length_nonneg] using this
+       _ ≤ C' * X / (ε * T) * 2 := by
+         apply mul_le_mul_of_nonneg_left
+         rw[abs_of_nonneg (sub_nonneg.mpr interval_length_nonneg)]

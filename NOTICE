@@ -1,0 +1,39 @@
+Erdős 696: the Formal Conjectures disproof
+Copyright 2026 Rahil Banthia. Apache License, Version 2.0.
+
+This work adapts David Turturean's mathematical argument and Lean formalization
+at https://github.com/davidturturean/erdos-696, commit
+4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3. The unchanged upstream NOTICE and
+license are retained in attribution/Turturean/. No endorsement is implied.
+
+Erdos696/Defs.lean, Tower.lean, UpperBoundH.lean, and LowerBoundLittleH.lean
+are modified versions of the corresponding Turturean sources.
+Erdos696/AnalyticHelpers.lean extracts proved helpers and definitions from
+Turturean's AnalyticInputs.lean, excluding its analytic axioms.
+Changes include the Lean 4.35 / Mathlib port, replacement of used analytic
+inputs by proved adapters, the log-power prime-successor consumer adaptation,
+and public-module visibility. The immutable 696-clean to public-source mapping
+and exact file hashes are recorded in provenance/frozen-source-map.json.
+
+Challenge.lean, DefinitionBridge.lean and DensityTransport.lean reproduce
+definitions or the target from google-deepmind/formal-conjectures, commit
+7db2ea3b91bfbd0ab620215163e6c488bbb916d5, under Apache-2.0.
+The remaining local modules provide the proof adapters, transports and final
+argument; Rahil Banthia prepared these with AI assistance as disclosed in
+formalization.yaml. The underlying mathematical disproof is Turturean's.
+
+The 841 vendored Lean files under deps/ preserve the source closure and
+provenance of the frozen dependency snapshot: OpenAI math, PrimeNumberTheoremAnd,
+AbsorptionCutoff, and the seven StrongPNT/Erdos970 files added by OpenAI's
+Apache-2.0 patch. Those seven additions are covered by the OpenAI license,
+not a purported upstream StrongPNT license. The Math Inc. Gauss-agent and
+PrimeNumberTheoremAnd source-lineage credits are recorded in
+deps/attribution/StrongPNT/NOTICE. See deps/NOTICE and
+deps/attribution/ for the full dependency notices and license texts.
+
+Mathlib and its pinned public dependencies retain their own licenses.
+
+scripts/check_sources.py is the unchanged PalomarTemplate source-requirements
+checker at commit 2891de4c48955af824969a263d31b25e7a9a1406, renamed from
+scripts/check-lean-sources.py. Its Apache-2.0 license is retained under
+attribution/PalomarTemplate/.

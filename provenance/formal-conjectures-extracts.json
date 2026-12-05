@@ -1,0 +1,12 @@
+{
+  "formal_conjectures_pin": "7db2ea3b91bfbd0ab620215163e6c488bbb916d5",
+  "extracts": {
+    "partialDensity": "41e29b063da791baa9d887bed7d4cedfbbceda81ac3f99e55d9763b3225f8a30",
+    "HasDensity": "f98f20908c7cc055dfa4392ad43ab9df509668800dc28b69e47700310edd7c8e",
+    "chain_definitions": "66a8b44e17edddab1088b952c492807a5141da5e2c98e43f8f6167e803585485",
+    "target": "345689280dd0274c73aa0c032f3513fae16fae94fcc3b5a2a8313f12021d59d4"
+  },
+  "challenge_sha256_lf": "d4b03bdeb8208b16b034ebe6ec3f319640c7a543834c66c396044726cfa1a489",
+  "applies_to": "Frozen 696-clean/proof/Challenge696.lean, before public-module packaging",
+  "packaged_challenge_sha256_lf": "64eeeeb3042dd4c305318f096e47702c00d6cae80ea6dc48a3f3bd130f9e025b"
+}

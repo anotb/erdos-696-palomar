@@ -1,0 +1,47 @@
+{
+  "formal_conjectures_commit": "7db2ea3b91bfbd0ab620215163e6c488bbb916d5",
+  "definitions": [
+    {
+      "name": "Set.partialDensity",
+      "reference_declaration": "@[inline]\nnoncomputable abbrev partialDensity {β : Type*} [Preorder β] [LocallyFiniteOrderBot β]\n    (S : Set β) (A : Set β := Set.univ) (b : β) : ℝ :=\n  ((S ∩ A) ∩ Iio b).ncard / (A ∩ Iio b).ncard",
+      "reference_sha256_lf": "ff102cc52f5970e37c9ffc17a4bc9175a135b9214cfbdc58b21984fd636be370",
+      "solution_source": "DensityTransport.lean",
+      "source_url": "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjecturesForMathlib/Data/Set/Density.lean",
+      "source_file_sha256_lf": "b4e4f4470637787e108fa7da1ba7d5f1ca4d6cc48e119d84b8a4eb9a80a8e98f"
+    },
+    {
+      "name": "Set.HasDensity",
+      "reference_declaration": "def HasDensity {β : Type*} [Preorder β] [LocallyFiniteOrderBot β]\n    (S : Set β) (α : ℝ) (A : Set β := Set.univ) : Prop :=\n  Tendsto (fun (b : β) => S.partialDensity A b) atTop (𝓝 α)",
+      "reference_sha256_lf": "975a6237b7cc8e4175b8c6a275601bc541809e94ef040b466f9a8ae82411a6af",
+      "solution_source": "DensityTransport.lean",
+      "source_url": "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjecturesForMathlib/Data/Set/Density.lean",
+      "source_file_sha256_lf": "b4e4f4470637787e108fa7da1ba7d5f1ca4d6cc48e119d84b8a4eb9a80a8e98f"
+    },
+    {
+      "name": "Erdos696.ValidChain",
+      "reference_declaration": "def ValidChain (n : ℕ) (P : ℕ → Prop) (s : List ℕ) : Prop :=\n  s.IsChain (fun a b => a < b ∧ b ≡ 1 [MOD a]) ∧ ∀ d ∈ s, d ∣ n ∧ P d",
+      "reference_sha256_lf": "1987fa273c0990264a63886dff0299c633b06c5a0b3e584d1dc9dc73eb33dd57",
+      "solution_source": "DefinitionBridge.lean",
+      "source_url": "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/696.lean",
+      "source_file_sha256_lf": "711ea4a66ea5a7f539ea1ee7340c23a1d899a154dd8ba424e871a4ebdb4b9e20"
+    },
+    {
+      "name": "Erdos696.h",
+      "reference_declaration": "noncomputable def h (n : ℕ) : ℕ :=\n  Nat.findGreatest (fun k => ∃ s : List ℕ, s.length = k ∧ ValidChain n Nat.Prime s) n",
+      "reference_sha256_lf": "811db206506b7a3f7a1d31e6e401bf3046f1d62e67eb8a74dd3b30894845edfe",
+      "solution_source": "DefinitionBridge.lean",
+      "source_url": "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/696.lean",
+      "source_file_sha256_lf": "711ea4a66ea5a7f539ea1ee7340c23a1d899a154dd8ba424e871a4ebdb4b9e20"
+    },
+    {
+      "name": "Erdos696.H",
+      "reference_declaration": "noncomputable def H (n : ℕ) : ℕ :=\n  Nat.findGreatest\n    (fun k => ∃ s : List ℕ, s.length = k ∧ ValidChain n (fun _ => True) s) n",
+      "reference_sha256_lf": "b60b64cfeba76e53fd7a16791b8bdc7f9e56e8397dcb0592bd3786495960551a",
+      "solution_source": "DefinitionBridge.lean",
+      "source_url": "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/696.lean",
+      "source_file_sha256_lf": "711ea4a66ea5a7f539ea1ee7340c23a1d899a154dd8ba424e871a4ebdb4b9e20"
+    }
+  ],
+  "theorem_statement": "theorem erdos_696 :\n    ¬ ∀ M : ℝ,\n      {n : ℕ | (h n : ℝ) > 0 ∧ (H n : ℝ) / (h n : ℝ) > M}.HasDensity 1",
+  "theorem_statement_sha256_lf": "aa950c6d9482440821d095194b907d1299942810b06c4cb743bccb0fa638a174"
+}
