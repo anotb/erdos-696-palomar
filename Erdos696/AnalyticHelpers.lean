@@ -2,8 +2,9 @@
 Adapted from davidturturean/erdos-696 at
 4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3.
 Modified by Rahil Banthia with AI assistance: Lean 4.35 port,
-analytic-input replacement/consumer adaptations where applicable,
-and public-module packaging. See NOTICE and provenance/. -/
+proved analytic-input adapters and consumer adaptations,
+public-module packaging and attributed theorem rename.
+See NOTICE and provenance/. -/
 module
 
 /- Axiom-free helpers extracted from David Turturean's Erdos696.AnalyticInputs,

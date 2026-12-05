@@ -1,0 +1,17 @@
+{
+  "source_repository": "https://github.com/davidturturean/erdos-696",
+  "source_commit": "4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3",
+  "source_declaration": "Erdos696.erdos_696",
+  "packaged_declaration": "Erdos696.turturean_erdos_696",
+  "reason": "The upstream strong theorem and Formal Conjectures negation used the same declaration name; preserve both with explicit attribution.",
+  "mathematical_statement_changed": false,
+  "proof_changed": false,
+  "references_updated": [
+    "Erdos696/Main.lean",
+    "FullLimit.lean",
+    "Challenge.lean"
+  ],
+  "original_statement_sha256_lf": "bf5f0a97b85947cd522b001fdd467897b1073b9c1b2ca0590a6ff4170a858b02",
+  "renamed_statement_sha256_lf": "776e378fa1a2acbe46d5338f377e98cfddf886bc329db6cc75de531e80dadf5b",
+  "fc_negation_name": "Erdos696.erdos_696"
+}

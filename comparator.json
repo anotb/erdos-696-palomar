@@ -2,6 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "Erdos696.turturean_erdos_696",
+    "Erdos696.erdos_696_full_limit",
+    "Erdos696.erdos_696_normal_orders",
     "Erdos696.erdos_696"
   ],
   "definition_names": [],

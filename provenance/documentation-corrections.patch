@@ -1,0 +1,117 @@
+--- public-port-before-comment-corrections/Erdos696/CompositeSuccessor.lean
++++ final-public/Erdos696/CompositeSuccessor.lean
+@@ -1964,7 +1964,7 @@
+ 
+ /-- Closed AP reciprocal-mass input obtained from the Brun--Titchmarsh tail bound.
+ 
+-This aliases the proved helper in `AnalyticInputs.lean`; keeping the name here records
++This aliases `bt_reciprocal_AP_tail` proved in `BrunHelpers.lean`; the name records
+ where the direct integer-counting proof uses the AP reciprocal-mass estimate. -/
+ private lemma ap_reciprocal_mass_via_bt :
+     ∃ C : ℝ, 0 < C ∧
+@@ -5181,9 +5181,9 @@
+   rw [hlogk, hlogsk]
+   norm_num
+ 
+-/-- `C · y · exp(-c·√y) ≤ y^{-1/2}` eventually.  Used to convert L1 sums over `(ZMod d)ˣ`
+-of super-poly per-residue bounds (multiplied by `φ(d) ≤ d ≤ y` factor) to polynomial
+-`y^{-1/2}` L1 bounds.  Paper §6.2 line 1741: TV bound. -/
++/-- `C · y · exp(-c·√y) ≤ y^{-1/2}` eventually. This elementary decay helper
++is used below to bound corrections of size `y * exp(-y)` by a polynomial error.
++It does not assert an exponential Siegel-Walfisz estimate. -/
+ private lemma poly_times_exp_sqrt_decay_eventually_le_rpow {C c : ℝ} (_hC : 0 < C) (hc : 0 < c) :
+     ∃ Y : ℝ, ∀ y : ℝ, Y ≤ y →
+       C * y * Real.exp (-c * Real.sqrt y) ≤ y ^ (-(1 : ℝ) / 2) := by
+@@ -5229,6 +5229,8 @@
+     ring
+   simpa [hrpow] using hdiv
+ 
++/-- Elementary decay comparison used by `exp_neg_eventually_le_rpow_neg_half`
++for the `exp(-y)` correction term, independently of the analytic counting error. -/
+ private lemma exp_sqrt_decay_eventually_le_rpow {C c : ℝ} (_hC : 0 < C) (hc : 0 < c) :
+     ∃ Y : ℝ, ∀ y : ℝ, Y ≤ y →
+       C * Real.exp (-c * Real.sqrt y) ≤ y ^ (-(1 : ℝ) / 2) := by
+@@ -5775,7 +5777,7 @@
+ /-- L1 version of `block_uniform_total_variation_bound`: sum over coprime residues
+ of pointwise residue-density deviations is `O(y^{-1/2})`.  Paper §6.2 line 1741: TV-close.
+ 
+-Proof: combine super-poly L1 bound on `1/q`-sum (`block_residue_reciprocal_prime_uniform_l1`),
++Proof: combine the polynomial L1 bound on the `1/q` sum (`block_residue_reciprocal_prime_uniform_l1`),
+ the `|A - P| ≤ 4·exp(-y)` collapse (every q in B is coprime to d), and step2's `|D - 1|`
+ to bound `∑_a |A_a/D - u|` by `O(y^{-1/2})`. -/
+ private lemma block_uniform_total_variation_bound_l1 :
+@@ -6059,14 +6061,9 @@
+   -- 4·y·exp(-y) ≤ 4·y·exp(-√y) ≤ r (via poly_times_exp_sqrt_decay).
+   rcases poly_times_exp_sqrt_decay_eventually_le_rpow (C := 4) (c := 1) (by norm_num) (by norm_num)
+     with ⟨_Y8, _hY8⟩
+-  -- For y large, 4·y·exp(-y) ≤ r.  But our hyp doesn't include this y bound.
+-  -- We can still bound using existing facts: y · exp(-y) ≤ exp(-y/2) for y ≥ 2log y, etc.
+-  -- Cleaner: drop the helper and just use the existing exp_neg_eventually_le_rpow_neg_half + factor.
+-  -- ∑_a |...| ≤ 2·((d.totient · 4·exp(-y)) + (Cnum + Cden)·r)
+-  --          ≤ 2·((y · 4·exp(-y)) + (Cnum + Cden)·r)  [using hphi_le_y]
+-  -- For y · 4·exp(-y) ≤ y · r = y^{1/2}, this needs r adjustment.
+-  -- For paper-faithfulness: paper uses exactly this + y·exp(-c√y) bound.
+-  -- ~30 LOC remaining for final assembly with the existing exp helpers.
++  -- The previously chosen Y8 controls the elementary y·exp(-y) correction.
++  -- Combine it with the polynomial reciprocal-mass L1 error Cnum·r and
++  -- normalization error Cden·r. No exponential SW error is used here.
+   -- C := 2 * (Cnum + 1 + Cden + 1) — chosen so 2·(d.totient · 4·exp(-y) + (Cnum + Cden)·r) ≤ C·r.
+   have hr_pos : 0 < r := by dsimp [r]; positivity
+   -- Need: 2·(d.totient · 4·exp(-y) + (Cnum + Cden)·r) ≤ C·r
+@@ -8236,8 +8233,7 @@
+ 
+ The single deferred lemma `composite_successor_pmodel_density` encodes the
+ combined statement of paper Lemma 6.2 + Lemma 2.7. Its proof (paper §6.2 Steps
+-1-7 + §7.4 CRT bookkeeping) is the only remaining analytic obligation in this
+-file. -/
++1-7 + §7.4 CRT bookkeeping) is the central analytic step proved below. -/
+ /-- **Paper Lemma 6.2 (composite successor) + Lemma 2.7 (CRT transfer): integer
+ density form.**
+ 
+@@ -8259,10 +8255,11 @@
+ proved here, Step 7 assembled in `step7_combine_and_crt_transfer`).
+ 
+ **Soundness of statement:** a theorem of analytic number theory (paper
+-Theorem 6.2 + paper Lemma 2.7). Depends only on the 3 cited NT axioms
+-(siegel_walfisz, brun_titchmarsh, mertens) plus the proved theorems
+-chebyshev_theta and
+-crt_transfer) plus subset_product_main (already proved in `SubsetProduct.lean`). -/
++Theorem 6.2 + paper Lemma 2.7). Uses proved analytic adapters for
++Siegel-Walfisz, Brun-Titchmarsh and Mertens, together with proved Chebyshev,
++CRT-transfer and subset-product results. The Siegel-Walfisz route uses
++OAI's uniform Landau-Siegel-zero exclusion theorem. No custom analytic
++axioms are assumed; see the project README for this stronger formal dependency. -/
+ private lemma composite_successor_pmodel_density :
+     ∃ A : ℝ, 10 < A ∧
+       ∃ c : ℝ, 0 < c ∧
+--- public-port-before-comment-corrections/Erdos696/LowerBoundH.lean
++++ final-public/Erdos696/LowerBoundH.lean
+@@ -2599,7 +2599,7 @@
+   rw [h_log_prod]
+   exact htheta t ht
+ 
+-/-- **Logical reduction (paper line 1898-1923, sub-claim, sorry'd).**
++/-- **Logical reduction (paper line 1898-1923, proved sub-claim).**
+ 
+ For r with `H_k(r) ∧ ¬H_{k+1}(r)`, there's a chain ds witnessing H_k(r)
+ such that `d := ds[k-1]` satisfies the chain extension failure condition
+@@ -3585,7 +3585,7 @@
+     --
+     -- 8. For y_target large, y_target² / exp(y_target^A) ≤ y_target^{-c}/2 (since exp grows faster than poly).
+     --
+-    -- ~150-200 LOC for full Lean proof.  Sub-sorry'd; closes in subsequent fires.
++    -- The following proof establishes this bound.
+     have hMd_extra_le :
+         (M_d : ℝ) * (d : ℝ) * (b : ℝ) / (M : ℝ) ≤
+           Real.exp (-c * Real.log y_target) / 2 * (b : ℝ) := by
+--- public-port-before-comment-corrections/Challenge.lean
++++ final-public/Challenge.lean
+@@ -7,7 +7,7 @@
+ The five FC definitions are verbatim extracts at 7db2ea3b91bfbd0ab620215163e6c488bbb916d5.
+ The upstream definitions and three-part turturean_erdos_696 statement are verbatim extracts
+ from Turturean 4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3 (Apache-2.0).
+-The final two statements are this package's explicit FC density formulations.
++The full-limit and normal-order statements are this package's FC density formulations. The final negation retains the exact FC statement at the same pin.
+ Proof holes below are intentional challenge placeholders, never proof inputs. -/
+ public import Mathlib
+ 

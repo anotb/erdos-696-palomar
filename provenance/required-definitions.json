@@ -40,8 +40,104 @@
       "solution_source": "DefinitionBridge.lean",
       "source_url": "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/696.lean",
       "source_file_sha256_lf": "711ea4a66ea5a7f539ea1ee7340c23a1d899a154dd8ba424e871a4ebdb4b9e20"
+    },
+    {
+      "name": "Erdos696.IsPrimeChain",
+      "reference_declaration": "def IsPrimeChain (n : ℕ) (ps : List ℕ) : Prop :=\n  (∀ p ∈ ps, p.Prime ∧ p ∣ n) ∧\n  ps.Pairwise (· < ·) ∧\n  (∀ i : Fin ps.length, ∀ hi : i.val + 1 < ps.length,\n      ps.get ⟨i.val + 1, hi⟩ % ps.get i = 1)",
+      "reference_sha256_lf": "191c6eb0fec01158caecc3e5d53e410c3d2ef29ef82a3581e58d6ecfef6361e7",
+      "solution_source": "Erdos696/Defs.lean",
+      "source_url": "https://github.com/davidturturean/erdos-696/blob/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3/Erdos696/Defs.lean",
+      "source_file_sha256_lf": "0ec8e74d4a3ca9a7e92045bad8a7b3e10aaf2a046d5856e38dd4b5f25a0f4ab5"
+    },
+    {
+      "name": "Erdos696.IsDivisorChain",
+      "reference_declaration": "def IsDivisorChain (n : ℕ) (ds : List ℕ) : Prop :=\n  (∀ d ∈ ds, 1 ≤ d ∧ d ∣ n) ∧\n  ds.Pairwise (· < ·) ∧\n  (∀ i : Fin ds.length, ∀ hi : i.val + 1 < ds.length,\n      Nat.ModEq (ds.get i) (ds.get ⟨i.val + 1, hi⟩) 1)",
+      "reference_sha256_lf": "ff7299dd3ef62fd24378c851547026462cdfdfa2c0a907d20f318a9f4d528dc0",
+      "solution_source": "Erdos696/Defs.lean",
+      "source_url": "https://github.com/davidturturean/erdos-696/blob/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3/Erdos696/Defs.lean",
+      "source_file_sha256_lf": "0ec8e74d4a3ca9a7e92045bad8a7b3e10aaf2a046d5856e38dd4b5f25a0f4ab5"
+    },
+    {
+      "name": "Erdos696.hChain",
+      "reference_declaration": "noncomputable def hChain (n : ℕ) : ℕ :=\n  sSup {ℓ | ∃ ps : List ℕ, IsPrimeChain n ps ∧ ps.length = ℓ}",
+      "reference_sha256_lf": "548d27d52fb3f808b8fd293598bc87f9b3bfd400e2ed07a86b3db090c37cedf2",
+      "solution_source": "Erdos696/Defs.lean",
+      "source_url": "https://github.com/davidturturean/erdos-696/blob/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3/Erdos696/Defs.lean",
+      "source_file_sha256_lf": "0ec8e74d4a3ca9a7e92045bad8a7b3e10aaf2a046d5856e38dd4b5f25a0f4ab5"
+    },
+    {
+      "name": "Erdos696.HChain",
+      "reference_declaration": "noncomputable def HChain (n : ℕ) : ℕ :=\n  if n = 1 then 0\n  else sSup {u | ∃ ds : List ℕ, IsDivisorChain n ds ∧ ds.length = u}",
+      "reference_sha256_lf": "4ab127fe0c8faea870c4945aa6b19db04ed730031450e87c9a470afd24477563",
+      "solution_source": "Erdos696/Defs.lean",
+      "source_url": "https://github.com/davidturturean/erdos-696/blob/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3/Erdos696/Defs.lean",
+      "source_file_sha256_lf": "0ec8e74d4a3ca9a7e92045bad8a7b3e10aaf2a046d5856e38dd4b5f25a0f4ab5"
+    },
+    {
+      "name": "Erdos696.iteratedLog",
+      "reference_declaration": "noncomputable def iteratedLog : ℕ → ℝ → ℝ\n  | 0,     x => x\n  | k+1,   x => Real.log (iteratedLog k x)",
+      "reference_sha256_lf": "d899a32bb70e9e5fde76292b1f2bf02f2e53b33e1efa674446149e742a1279e2",
+      "solution_source": "Erdos696/Defs.lean",
+      "source_url": "https://github.com/davidturturean/erdos-696/blob/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3/Erdos696/Defs.lean",
+      "source_file_sha256_lf": "0ec8e74d4a3ca9a7e92045bad8a7b3e10aaf2a046d5856e38dd4b5f25a0f4ab5"
+    },
+    {
+      "name": "Erdos696.logStar",
+      "reference_declaration": "noncomputable def logStar (x : ℝ) : ℕ := by\n  classical\n  exact\n    if h : ∃ k : ℕ, iteratedLog k x ≤ Real.exp 1 then Nat.find h else 0",
+      "reference_sha256_lf": "070febe8435331ff8c07880bdd500f5226e17e232493ec1588dd33c05e073574",
+      "solution_source": "Erdos696/Defs.lean",
+      "source_url": "https://github.com/davidturturean/erdos-696/blob/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3/Erdos696/Defs.lean",
+      "source_file_sha256_lf": "0ec8e74d4a3ca9a7e92045bad8a7b3e10aaf2a046d5856e38dd4b5f25a0f4ab5"
+    },
+    {
+      "name": "Erdos696.almostAll",
+      "reference_declaration": "def almostAll (P : ℕ → Prop) : Prop :=\n  Filter.Tendsto\n    (fun x : ℝ => ((Nat.card {n : ℕ | n ≤ ⌊x⌋₊ ∧ ¬ P n} : ℕ) : ℝ) / x)\n    Filter.atTop (nhds 0)",
+      "reference_sha256_lf": "a96ec33763996fef690a8290a3b9ecfb12479fb203ad6b9d3998e31445615466",
+      "solution_source": "Erdos696/Defs.lean",
+      "source_url": "https://github.com/davidturturean/erdos-696/blob/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3/Erdos696/Defs.lean",
+      "source_file_sha256_lf": "0ec8e74d4a3ca9a7e92045bad8a7b3e10aaf2a046d5856e38dd4b5f25a0f4ab5"
     }
   ],
   "theorem_statement": "theorem erdos_696 :\n    ¬ ∀ M : ℝ,\n      {n : ℕ | (h n : ℝ) > 0 ∧ (H n : ℝ) / (h n : ℝ) > M}.HasDensity 1",
-  "theorem_statement_sha256_lf": "aa950c6d9482440821d095194b907d1299942810b06c4cb743bccb0fa638a174"
+  "theorem_statement_sha256_lf": "aa950c6d9482440821d095194b907d1299942810b06c4cb743bccb0fa638a174",
+  "turturean_commit": "4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3",
+  "theorems": [
+    {
+      "name": "Erdos696.turturean_erdos_696",
+      "reference_statement": "theorem erdos_696 :\n    ∀ ε : ℝ, 0 < ε →\n      almostAll (fun n =>\n        |(hChain n : ℝ) - (logStar n : ℝ) / 2| ≤ ε * (logStar n : ℝ)) ∧\n      almostAll (fun n =>\n        |(HChain n : ℝ) - (logStar n : ℝ)| ≤ ε * (logStar n : ℝ)) ∧\n      almostAll (fun n =>\n        n ≥ 2 →\n          |(HChain n : ℝ) / (hChain n : ℝ) - 2| ≤ ε)",
+      "packaged_statement": "theorem turturean_erdos_696 :\n    ∀ ε : ℝ, 0 < ε →\n      almostAll (fun n =>\n        |(hChain n : ℝ) - (logStar n : ℝ) / 2| ≤ ε * (logStar n : ℝ)) ∧\n      almostAll (fun n =>\n        |(HChain n : ℝ) - (logStar n : ℝ)| ≤ ε * (logStar n : ℝ)) ∧\n      almostAll (fun n =>\n        n ≥ 2 →\n          |(HChain n : ℝ) / (hChain n : ℝ) - 2| ≤ ε)",
+      "reference_sha256_lf": "bf5f0a97b85947cd522b001fdd467897b1073b9c1b2ca0590a6ff4170a858b02",
+      "packaged_sha256_lf": "776e378fa1a2acbe46d5338f377e98cfddf886bc329db6cc75de531e80dadf5b",
+      "solution_source": "Erdos696/Main.lean",
+      "origin": "Turturean original three-part normal-order and ratio theorem; declaration rename only"
+    },
+    {
+      "name": "Erdos696.erdos_696_full_limit",
+      "reference_statement": "theorem erdos_696_full_limit :\n    ∀ ε : ℝ, 0 < ε →\n      {n : ℕ | (h n : ℝ) > 0 ∧ |(H n : ℝ) / (h n : ℝ) - 2| < ε}.HasDensity 1",
+      "packaged_statement": "theorem erdos_696_full_limit :\n    ∀ ε : ℝ, 0 < ε →\n      {n : ℕ | (h n : ℝ) > 0 ∧ |(H n : ℝ) / (h n : ℝ) - 2| < ε}.HasDensity 1",
+      "reference_sha256_lf": "1616af4a82a31bbe638a70c297f47de95dd9c5f6b9d8e6ac8b2ddff1cb9f1398",
+      "packaged_sha256_lf": "1616af4a82a31bbe638a70c297f47de95dd9c5f6b9d8e6ac8b2ddff1cb9f1398",
+      "solution_source": "FullLimit.lean",
+      "origin": "FC density formulation of the known Turturean result, using exact external chain definitions"
+    },
+    {
+      "name": "Erdos696.erdos_696_normal_orders",
+      "reference_statement": "theorem erdos_696_normal_orders :\n    ∀ ε : ℝ, 0 < ε →\n      {n : ℕ | |(h n : ℝ) - (logStar n : ℝ) / 2| ≤ ε * (logStar n : ℝ) ∧\n        |(H n : ℝ) - (logStar n : ℝ)| ≤ ε * (logStar n : ℝ)}.HasDensity 1",
+      "packaged_statement": "theorem erdos_696_normal_orders :\n    ∀ ε : ℝ, 0 < ε →\n      {n : ℕ | |(h n : ℝ) - (logStar n : ℝ) / 2| ≤ ε * (logStar n : ℝ) ∧\n        |(H n : ℝ) - (logStar n : ℝ)| ≤ ε * (logStar n : ℝ)}.HasDensity 1",
+      "reference_sha256_lf": "3c012224f47266228d91f7a830f486f8431a173a32b785f5db9b9c4528f1f95a",
+      "packaged_sha256_lf": "3c012224f47266228d91f7a830f486f8431a173a32b785f5db9b9c4528f1f95a",
+      "solution_source": "FullLimit.lean",
+      "origin": "FC density formulation of the known Turturean result, using exact external chain definitions"
+    },
+    {
+      "name": "Erdos696.erdos_696",
+      "reference_statement": "theorem erdos_696 :\n    ¬ ∀ M : ℝ,\n      {n : ℕ | (h n : ℝ) > 0 ∧ (H n : ℝ) / (h n : ℝ) > M}.HasDensity 1",
+      "packaged_statement": "theorem erdos_696 :\n    ¬ ∀ M : ℝ,\n      {n : ℕ | (h n : ℝ) > 0 ∧ (H n : ℝ) / (h n : ℝ) > M}.HasDensity 1",
+      "reference_sha256_lf": "aa950c6d9482440821d095194b907d1299942810b06c4cb743bccb0fa638a174",
+      "packaged_sha256_lf": "aa950c6d9482440821d095194b907d1299942810b06c4cb743bccb0fa638a174",
+      "solution_source": "MainDisproof.lean",
+      "origin": "Exact Formal Conjectures problem 696 negation"
+    }
+  ],
+  "source_match": "Literal LF-normalized reference declarations and statements; only attributed theorem identifier renamed"
 }

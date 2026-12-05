@@ -48,3 +48,12 @@ name = "SiegelWalfiszAdapter"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "FullLimit"
+
+[[lean_lib]]
+name = "DensityOneTransport"
+
+[[lean_lib]]
+name = "ReciprocalSW2"

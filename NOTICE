@@ -1,4 +1,4 @@
-Erdős 696: the Formal Conjectures disproof
+Erdős 696: full density limit and normal orders
 Copyright 2026 Rahil Banthia. Apache License, Version 2.0.
 
 This work adapts David Turturean's mathematical argument and Lean formalization
@@ -6,13 +6,21 @@ at https://github.com/davidturturean/erdos-696, commit
 4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3. The unchanged upstream NOTICE and
 license are retained in attribution/Turturean/. No endorsement is implied.
 
-Erdos696/Defs.lean, Tower.lean, UpperBoundH.lean, and LowerBoundLittleH.lean
-are modified versions of the corresponding Turturean sources.
+Erdos696/Defs.lean, Tower.lean, UpperBoundH.lean, LowerBoundLittleH.lean,
+UpperBoundLittleH.lean, LowerBoundH.lean, SubsetProduct.lean,
+CompositeSuccessor.lean and Main.lean are modified versions of the corresponding
+Turturean sources. Erdos696/BrunHelpers.lean extracts proved helper material
+from the upstream analytic development.
 Erdos696/AnalyticHelpers.lean extracts proved helpers and definitions from
 Turturean's AnalyticInputs.lean, excluding its analytic axioms.
 Changes include the Lean 4.35 / Mathlib port, replacement of used analytic
 inputs by proved adapters, the log-power prime-successor consumer adaptation,
-and public-module visibility. The immutable 696-clean to public-source mapping
+the polynomial composite-successor estimate, and public-module visibility.
+The original strong theorem is renamed turturean_erdos_696, with references
+updated, to preserve the exact FC negation as erdos_696. Obsolete
+CompositeSuccessor comments and two stale LowerBoundH proof-status comments
+are corrected without changing proof code.
+The frozen full-limit/candidate-v3 and retained 696-clean source mapping
 and exact file hashes are recorded in provenance/frozen-source-map.json.
 
 Challenge.lean, DefinitionBridge.lean and DensityTransport.lean reproduce

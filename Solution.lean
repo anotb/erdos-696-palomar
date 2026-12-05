@@ -1,6 +1,7 @@
 module
 
+public import FullLimit
 public import MainDisproof
 
-/-! The completed proof of Erdos696.erdos_696 and its five compared definitions.
-This module never imports Challenge. -/
+/- Completed full density theorem, both normal orders, the attributed original
+three-part result, and the exact Formal Conjectures negation. -/

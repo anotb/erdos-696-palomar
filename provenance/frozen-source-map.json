@@ -1,80 +1,270 @@
 {
-  "frozen_package": "696-clean",
-  "frozen_source_manifest_sha256": "97f9ca66ec447dd93b860bb1932c92db5767410282937fcd7ae7a5b7bd02a3a7",
+  "frozen_package": "full-limit/candidate-v3 plus retained 696-clean negation",
+  "full_source_manifest_sha256": "37998970c4fbe589a88a003c4cc192c22854cb34e45ca37ad416d1b68cfef9e9",
+  "narrow_source_manifest_sha256": "97f9ca66ec447dd93b860bb1932c92db5767410282937fcd7ae7a5b7bd02a3a7",
   "formal_conjectures_commit": "7db2ea3b91bfbd0ab620215163e6c488bbb916d5",
   "turturean_commit": "4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3",
   "files": [
     {
+      "source_package": "full-limit/candidate-v3",
       "source": "proof/BrunTitchmarshAdapter.lean",
       "destination": "BrunTitchmarshAdapter.lean",
       "frozen_sha256": "cf6ade0a5abd2db642c9ec3ac168a95053dc4fdc92367f58283849443ed7508e",
       "frozen_sha256_lf": "42839ca047d25cd9d09e8875c0e2f577bb1d3b884c40e1ba602b189b7e3db0aa",
       "packaged_sha256_lf": "3f7ecc5f7872cde3e77bbd2bd1b6892c10c2b1eb52fae7776c7a0a741c7b1e42",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
     },
     {
-      "source": "proof/Challenge696.lean",
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/ChallengeFullLimit.lean",
       "destination": "Challenge.lean",
-      "frozen_sha256": "447c71ac31dd20b325ea72336765bb6de1607c348c7f4be59022afe7613c98d3",
-      "frozen_sha256_lf": "d4b03bdeb8208b16b034ebe6ec3f319640c7a543834c66c396044726cfa1a489",
-      "packaged_sha256_lf": "64eeeeb3042dd4c305318f096e47702c00d6cae80ea6dc48a3f3bd130f9e025b",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "frozen_sha256": "3a82f3dd70a77570618dcb5b47f37058d6bd7ce63bc82da47df5b8691cf45476",
+      "frozen_sha256_lf": "f583a447cb07e27188aea3eda228bfb54959d92acb975eb8a8169a7bf9e4a57e",
+      "packaged_sha256_lf": "4d9151c55255f547607640aa1cd8b841d1e3b8c4748e2a05d35618f3228ef756",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution",
+        "Rename upstream Erdos696.erdos_696 to Erdos696.turturean_erdos_696 and update references; statement and proof unchanged",
+        "Append exact FC negation challenge from the accepted narrower package",
+        "Documentation only: identify the two added FC density formulations by name and distinguish the appended exact FC negation"
+      ]
     },
     {
+      "source_package": "full-limit/candidate-v3",
       "source": "proof/DefinitionBridge.lean",
       "destination": "DefinitionBridge.lean",
       "frozen_sha256": "69005e48449c7e9011c9a58085f24ca8497ca209b1da1e989071294d8e8adeb9",
       "frozen_sha256_lf": "c7dfaa6ed9cba6863ea1f07965d8eb827d32773f42576bd6f189ac0bc7ba03b4",
       "packaged_sha256_lf": "b930b95d92ac7ee96d2ba020e621d81512ebe8aabf7a3dc625086316daa6d703",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
     },
     {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/DensityOneTransport.lean",
+      "destination": "DensityOneTransport.lean",
+      "frozen_sha256": "f467a9e52ebc9a4529c840a61f208e8d83eff1b6bcf6d051f69c64b69f82df24",
+      "frozen_sha256_lf": "f467a9e52ebc9a4529c840a61f208e8d83eff1b6bcf6d051f69c64b69f82df24",
+      "packaged_sha256_lf": "bac1a977e3ec06ca8c92616a37654cded48d7a16978b27c42070a7d7e6d782d2",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
       "source": "proof/DensityTransport.lean",
       "destination": "DensityTransport.lean",
       "frozen_sha256": "d8a15398140dd86294bd5bf7b54c79b2fafcba40a70af8499229633c1675ee3f",
       "frozen_sha256_lf": "f8bab89e68dc505842e36c3e49b034ef00fab4bf1df935508090971b5585b4a7",
       "packaged_sha256_lf": "b45fc21d7e8b2292d262c8f4f2fb3ee415d4060c655711aded1b7b454e872dbf",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
     },
     {
+      "source_package": "full-limit/candidate-v3",
       "source": "proof/Erdos696/AnalyticHelpers.lean",
       "destination": "Erdos696/AnalyticHelpers.lean",
       "frozen_sha256": "9bd824428ecbeff6695ba65aa62b1cd23704544d4927b9d60cc2c2e25a95da4f",
       "frozen_sha256_lf": "7974e319e781eb755572a81e16ddd1e3c8ed197308dad41d48e09588f45439f8",
-      "packaged_sha256_lf": "291a1cfaabd15498c8ad54a08cdb1a49e669d85ce4005410612e055397b83294",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "packaged_sha256_lf": "a125e711dec443981ea024d7b1d573f9cc5bfec7395bfc2911cb748337ba4ee7",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
     },
     {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/Erdos696/BrunHelpers.lean",
+      "destination": "Erdos696/BrunHelpers.lean",
+      "frozen_sha256": "e9d9714503348f8e769d0996a348373ecd17940a96d89f0472acbb2bdbc4970f",
+      "frozen_sha256_lf": "257cf6476576b6097660cdf18e28539d90d49c86979a146044217b52a005ea3c",
+      "packaged_sha256_lf": "5f5d97697c7b72a5e5220b0e4104937b61557d118570a93e37a1ca150310885f",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/Erdos696/CompositeSuccessor.lean",
+      "destination": "Erdos696/CompositeSuccessor.lean",
+      "frozen_sha256": "9719d9ebc751cf6bf36f1ce154299e47d59cd0bcaa08bad5b0ede28eb81c7e10",
+      "frozen_sha256_lf": "56f97b4e9bf76d1d92bdbbd600b1fad6d3c947a4c3593b32aaa3d8fe437fea93",
+      "packaged_sha256_lf": "2e91b16eadaa8a0b256821e0abf9a0eb1a4634634b54944506f1147ff96d4396",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution",
+        "Documentation only: describe the new L1 estimate as polynomial; replace obsolete three-axiom claim with proved adapters and disclosed OAI zero-exclusion dependency",
+        "Documentation only: point to BrunHelpers; explain exp-sqrt helpers as used for elementary exp(-y) corrections; remove stale SW and incomplete-proof commentary"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
       "source": "proof/Erdos696/Defs.lean",
       "destination": "Erdos696/Defs.lean",
       "frozen_sha256": "919d5136037e82a266c4e2dac5d9c8edb4c4bf39abe0a9c45c144316bd300a90",
       "frozen_sha256_lf": "32c00a1bca4a0145cd0e1b613431e3cc2e72284cd59c315eb884a0ca6d628b01",
-      "packaged_sha256_lf": "24e830d4d545ae7c3846b575cbd5a766ddf9eae17f8dbfc73474c13bbb81bd23",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "packaged_sha256_lf": "5d702e8eb7bfb83c1ec6a1fdbed5e794ddce06688d36dd37ac720027709d5cdc",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
     },
     {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/Erdos696/LowerBoundH.lean",
+      "destination": "Erdos696/LowerBoundH.lean",
+      "frozen_sha256": "e8e17fd7d47666571b3460c834a2c43d32ef2cfc420827c146adc26e14f923f0",
+      "frozen_sha256_lf": "ae937fa107d08cb9284f76401f7701b12a9608c9bf837e2f88994a8cba02108d",
+      "packaged_sha256_lf": "db14a936f7301ecb616cd69a6198722b20b7c266d130c37e7d6888e4e821fd98",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution",
+        "Documentation only: remove two stale incomplete-proof comments from now-proved steps"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
       "source": "proof/Erdos696/LowerBoundLittleH.lean",
       "destination": "Erdos696/LowerBoundLittleH.lean",
       "frozen_sha256": "fdbac97a0abb35778b4b67bb8d68c9a056627ed904fae7d624e7a4d97bb854ec",
       "frozen_sha256_lf": "7bdf85334e557191bd2e0d0aad327ba953d481bf55f99bd2873a1b4258990398",
-      "packaged_sha256_lf": "4455deb4852cd1f88c88c5b4fbf044af5d72e8f7077114cd4dc51b90e3b8c8ce",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "packaged_sha256_lf": "978ba25aa75dbbc9666c92db43cf549f0e0a869143fd7309127df39a1ed56184",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
     },
     {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/Erdos696/Main.lean",
+      "destination": "Erdos696/Main.lean",
+      "frozen_sha256": "2d9c6f9406ee5d48c4f0dab3d11146a7ea5c900623b328384fc34327713689d6",
+      "frozen_sha256_lf": "62ed58a9a733707a5f573b88ea73aa4f4ba1ec10745fdecc212c15aa4298c0a6",
+      "packaged_sha256_lf": "79c38cf726b05c4da6977303115a207ae73aa67ecb06d11f38aff93f5afd41fc",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution",
+        "Rename upstream Erdos696.erdos_696 to Erdos696.turturean_erdos_696 and update references; statement and proof unchanged"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/Erdos696/SubsetProduct.lean",
+      "destination": "Erdos696/SubsetProduct.lean",
+      "frozen_sha256": "63d1a44e525e6012380d78ce52623e6fc4503baf5717b03cad95959ebbfe3bf8",
+      "frozen_sha256_lf": "0a7b9d6bfbba7b7529adde03fa5bf0cf93ba9babf43c0a4a88632672f8bdba66",
+      "packaged_sha256_lf": "338e8a26df04052dbae1198bfba29ff9dbb4e38b2846abd251b34674fa229680",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
       "source": "proof/Erdos696/Tower.lean",
       "destination": "Erdos696/Tower.lean",
       "frozen_sha256": "e2f8526cd7f45857d50e2a2075a848bd67d03507c16cffbed297c68dd6d99082",
       "frozen_sha256_lf": "6d02d3d184d0839be625ff1c8d690d509bcddb4014f706107a74e2d38ca0f49c",
-      "packaged_sha256_lf": "b8d65e3cad4b177942084c6b877a97b899cade5538ec1533b0f7d0b7f40a9f30",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "packaged_sha256_lf": "f0db2f5cba6a21e0901ab25d0ee2af19afd4bfc6b3c408e2b205a88065fedbb9",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
     },
     {
+      "source_package": "full-limit/candidate-v3",
       "source": "proof/Erdos696/UpperBoundH.lean",
       "destination": "Erdos696/UpperBoundH.lean",
       "frozen_sha256": "3be590d1aa92931e24f5ba49fae239b6217f46a85a72b95c3b2f3b3b66ff3408",
       "frozen_sha256_lf": "2859aaa617944ed388c598fa1a9581b782f4ffc2dd507bb4af3e6cbe5fed4299",
-      "packaged_sha256_lf": "91a35d6d0eb79e10b1b490e4f3af3dc7e11a7818b8fe3f10e54c010d18089371",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "packaged_sha256_lf": "71995c57fa20bc1fb4bc047812adc9d68e0cf57acd94d1f2506adc51f0453f4d",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/Erdos696/UpperBoundLittleH.lean",
+      "destination": "Erdos696/UpperBoundLittleH.lean",
+      "frozen_sha256": "e26ebee57df0145039eb7c55305d81c5f5cf6a12c3ac356f6afcf7ddc354b266",
+      "frozen_sha256_lf": "2fce1ed19201741c772ba5d81b2e472b1a82b5a86b2c6080f79b17b990237438",
+      "packaged_sha256_lf": "2750d0aa49596872dc3713894f61564cbe066ac89e0d24cf5c9a6a04e06a82fe",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/FullLimit.lean",
+      "destination": "FullLimit.lean",
+      "frozen_sha256": "d481a703cdf717554b1de3f679071be60adf34facab22a9a957c4351a8719979",
+      "frozen_sha256_lf": "d481a703cdf717554b1de3f679071be60adf34facab22a9a957c4351a8719979",
+      "packaged_sha256_lf": "a9d1e0d3867d665c21c9fb49412a390a2df03b3f1c7790ab4a0cb54bb7aa61f7",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution",
+        "Rename upstream Erdos696.erdos_696 to Erdos696.turturean_erdos_696 and update references; statement and proof unchanged"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/MertensAdapter.lean",
+      "destination": "MertensAdapter.lean",
+      "frozen_sha256": "305a24e5be7654c360dfe75a7f46259033e058ba8047ad5a01736a02eb90583e",
+      "frozen_sha256_lf": "ad2427ec09eefffbd2b66dccd7358b57a9936de643af06a84bb20672ddb638fd",
+      "packaged_sha256_lf": "29e6da41b8a5584a3b42f6fcd388e9ca848fe21696e911d3a56b0481336aa31c",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/PrimeCountingAdapter.lean",
+      "destination": "PrimeCountingAdapter.lean",
+      "frozen_sha256": "dc95477bee86dbccd1d86f6d3eef69a0267f7aaae87b50135e8a384a62961108",
+      "frozen_sha256_lf": "2a84ec302b89234f12b823f2c931f4eb339e595aff8c54ad5faa9163dbce54b6",
+      "packaged_sha256_lf": "e45cde57f8e0fc8323523548a8cf1112b530c7da5f06cab310505614a1308b1d",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/PrimeSuccessor.lean",
+      "destination": "PrimeSuccessor.lean",
+      "frozen_sha256": "39d2f137efea7f58de46ef68ffb7b0274b1d8bfa550a4188d33c4dc6c47d0023",
+      "frozen_sha256_lf": "4106c5f2ac1e98bf39c6f0464e72c4c0a94fb7dc6acdeda48689e3ac9e46c376",
+      "packaged_sha256_lf": "d77c84cf0b97d5ca029d13f91994ee3e3865d4231449cf16c74d0122f8e1ca54",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/ReciprocalSW.lean",
+      "destination": "ReciprocalSW.lean",
+      "frozen_sha256": "b2ed26fac45ced55557cbacbf30e7edc29fc4e9543484a0a3158425195bd9799",
+      "frozen_sha256_lf": "b07d1955119cade0f4a12f57e800e7aa7e3226ed6220bf98f4d470f0c02194b7",
+      "packaged_sha256_lf": "7d1494058c6e08cdadacd55e683d6f19bd049f0c43e8653a39f92732e760a721",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/ReciprocalSW2.lean",
+      "destination": "ReciprocalSW2.lean",
+      "frozen_sha256": "9900628aa9a0848f853d9b4333ba2b52fb50cd19b185cecfb510e9d2d7547cc6",
+      "frozen_sha256_lf": "8a7a8bb35c921c58a70cd65cd19d7f3b4c8211177c5731b17c9a8ce2150eeb19",
+      "packaged_sha256_lf": "9df92aa6c9bebca571894166b2e682d91348db452dd0badb220b9721626a4efb",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
+    },
+    {
+      "source_package": "full-limit/candidate-v3",
+      "source": "proof/SiegelWalfiszAdapter.lean",
+      "destination": "SiegelWalfiszAdapter.lean",
+      "frozen_sha256": "ec0a5db260f7a9e5b7dd7700cb5a3b42d2a22f173c9ebbb857c5e7542ed825f0",
+      "frozen_sha256_lf": "f2d71254e3091fb0c2bec858de6b28c071fffdd9052b6eb88dc60376273f367a",
+      "packaged_sha256_lf": "7f6729271eeaa85acc4570e4faf5bcd45afc7f0eff9fe218c6336b2857d71ece",
+      "transformations": [
+        "module header, public imports and exposed public declarations, attribution"
+      ]
     },
     {
       "source": "proof/MainDisproof.lean",
@@ -82,47 +272,16 @@
       "frozen_sha256": "a1afb5b7870683d8650e6d8806fbf3d501f1b9acf947d015b1060491fd9f902b",
       "frozen_sha256_lf": "4b52aa7b1f30567c7cf47d5a1f74cef4c16fda8239bbb9e376c502fc02f5918c",
       "packaged_sha256_lf": "ab72f5c625b1b4a40fe436a426b8d334650747abcfd6492f8bccba1c24d12a38",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "transformation": "copyright/provenance comment; module; public import; @[expose] public section",
+      "source_package": "696-clean"
     },
     {
-      "source": "proof/MertensAdapter.lean",
-      "destination": "MertensAdapter.lean",
-      "frozen_sha256": "305a24e5be7654c360dfe75a7f46259033e058ba8047ad5a01736a02eb90583e",
-      "frozen_sha256_lf": "ad2427ec09eefffbd2b66dccd7358b57a9936de643af06a84bb20672ddb638fd",
-      "packaged_sha256_lf": "29e6da41b8a5584a3b42f6fcd388e9ca848fe21696e911d3a56b0481336aa31c",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
-    },
-    {
-      "source": "proof/PrimeCountingAdapter.lean",
-      "destination": "PrimeCountingAdapter.lean",
-      "frozen_sha256": "dc95477bee86dbccd1d86f6d3eef69a0267f7aaae87b50135e8a384a62961108",
-      "frozen_sha256_lf": "2a84ec302b89234f12b823f2c931f4eb339e595aff8c54ad5faa9163dbce54b6",
-      "packaged_sha256_lf": "e45cde57f8e0fc8323523548a8cf1112b530c7da5f06cab310505614a1308b1d",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
-    },
-    {
-      "source": "proof/PrimeSuccessor.lean",
-      "destination": "PrimeSuccessor.lean",
-      "frozen_sha256": "39d2f137efea7f58de46ef68ffb7b0274b1d8bfa550a4188d33c4dc6c47d0023",
-      "frozen_sha256_lf": "4106c5f2ac1e98bf39c6f0464e72c4c0a94fb7dc6acdeda48689e3ac9e46c376",
-      "packaged_sha256_lf": "d77c84cf0b97d5ca029d13f91994ee3e3865d4231449cf16c74d0122f8e1ca54",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
-    },
-    {
-      "source": "proof/ReciprocalSW.lean",
-      "destination": "ReciprocalSW.lean",
-      "frozen_sha256": "b2ed26fac45ced55557cbacbf30e7edc29fc4e9543484a0a3158425195bd9799",
-      "frozen_sha256_lf": "b07d1955119cade0f4a12f57e800e7aa7e3226ed6220bf98f4d470f0c02194b7",
-      "packaged_sha256_lf": "7d1494058c6e08cdadacd55e683d6f19bd049f0c43e8653a39f92732e760a721",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
-    },
-    {
-      "source": "proof/SiegelWalfiszAdapter.lean",
-      "destination": "SiegelWalfiszAdapter.lean",
-      "frozen_sha256": "ec0a5db260f7a9e5b7dd7700cb5a3b42d2a22f173c9ebbb857c5e7542ed825f0",
-      "frozen_sha256_lf": "f2d71254e3091fb0c2bec858de6b28c071fffdd9052b6eb88dc60376273f367a",
-      "packaged_sha256_lf": "7f6729271eeaa85acc4570e4faf5bcd45afc7f0eff9fe218c6336b2857d71ece",
-      "transformation": "copyright/provenance comment; module; public import; @[expose] public section"
+      "source_package": "full-submission integration",
+      "destination": "Solution.lean",
+      "packaged_sha256_lf": "d7a0e7dbaf2ce3ed910ea14aa44f28a6388bfb8910efc4a1356b4141f991a049",
+      "transformations": [
+        "New entry module importing the full result and retained exact FC negation"
+      ]
     }
   ]
 }

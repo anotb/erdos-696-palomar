@@ -1,50 +1,41 @@
-# Definition fidelity
+# Exact definition and statement fidelity
 
-The advertised theorem is exactly the negation in Formal Conjectures problem
-696 at `7db2ea3b91bfbd0ab620215163e6c488bbb916d5`. The independent Challenge
-reproduces the statement and the following definitions from that revision:
+The independent Challenge imports only Mathlib. All twelve declarations below
+are literal LF-normalized extracts from pinned sources, reproduced in the
+Challenge and solution. `required-definitions.json` contains their full text,
+source URLs, declaration hashes, source-file hashes and solution locations.
 
-| Declaration | Meaning | Solution source |
-| --- | --- | --- |
-| `Set.partialDensity` | Cardinality ratio for `S ∩ A` below a strict cutoff in a locally finite order | `DensityTransport.lean` |
-| `Set.HasDensity` | Convergence of those ratios to the specified real number along `atTop` | `DensityTransport.lean` |
-| `Erdos696.ValidChain` | Strictly increasing adjacent congruences, with every entry dividing `n` and satisfying `P` | `DefinitionBridge.lean` |
-| `Erdos696.h` | `Nat.findGreatest`, bounded by `n`, of the length of a valid prime chain | `DefinitionBridge.lean` |
-| `Erdos696.H` | The same bounded maximum with the always-true predicate | `DefinitionBridge.lean` |
+| Source | Fixed declarations |
+| --- | --- |
+| Formal Conjectures `7db2ea3b91bfbd0ab620215163e6c488bbb916d5` | `Set.partialDensity`, `Set.HasDensity`, `Erdos696.ValidChain`, `Erdos696.h`, `Erdos696.H` |
+| Turturean `4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3` | `Erdos696.IsPrimeChain`, `IsDivisorChain`, `hChain`, `HChain`, `iteratedLog`, `logStar`, `almostAll` |
 
-`required-definitions.json` records the exact reference declarations, their
-source URLs and hashes, and their locations in this project. The local
-`scripts/check_fidelity.py` checks these five bodies in both Challenge and
-Solution source, plus the exact theorem statement and the packaged source
-hashes. This source check supplements the elaborated-term comparison.
+Four theorem statements are compared: the full FC epsilon-density limit with
+positive denominator, simultaneous FC normal orders, the exact FC negation,
+and the original source three-part theorem. The latter alone has a renamed
+identifier, `Erdos696.turturean_erdos_696`, to avoid collision with the FC
+negation. Its mathematical statement and proof are unchanged. The two full
+FC density formulations are this adaptation's external statements of the
+known mathematics, not claims that those statements occur in FC upstream.
 
-The public Comparator configuration deliberately has `definition_names: []`.
-In [Lean 4.35.0-rc2's Comparator source](https://github.com/leanprover/lean4/blob/11acb17ec6b07a8f9e9173e6845197929540936b/src/lake/Lake/Check/Compare.lean),
-`definitionHoleMatches` checks a listed definition's name, universe parameters,
-type and safety but omits its value. `Compare.loop` also skips value comparison
-for explicitly listed definition targets. The field is for definition holes,
-not a list of fixed mathematical definitions to audit. Palomar's current schema
-accepts a nonempty list, but that would weaken this project's fidelity check.
+The public configuration sets `definition_names: []`. In the pinned
+[Comparator implementation](https://github.com/leanprover/lean4/blob/11acb17ec6b07a8f9e9173e6845197929540936b/src/lake/Lake/Check/Compare.lean),
+listed definitions are holes whose values need not match. An empty list makes
+ordinary dependencies subject to full `ConstantInfo` equality; traversal through
+both types and values reaches all twelve bodies. `comparator-contract.json`
+records the implementation pin and source hashes.
 
-With an empty list, the theorem's type reaches `HasDensity`, `h`, and `H`.
-Their values reach `partialDensity` and `ValidChain`. Comparator checks the
-full `ConstantInfo` of each ordinary dependency for equality, then
-[`runForUsedConsts`](https://github.com/leanprover/lean4/blob/11acb17ec6b07a8f9e9173e6845197929540936b/src/lake/Lake/Check/Util.lean)
-follows both its type and its value. Thus all five bodies are protected without
-declaring any as holes. `comparator-contract.json` pins and hashes the
-authoritative implementation inspected for this conclusion.
+The private verification harness creates twelve independent negative controls.
+Each replaces only one required definition body: proposition-valued definitions
+become `True`, numerical definitions become `0`, and `iteratedLog` becomes the
+constant-zero function. Each Challenge must still compile and export, then
+strict comparison must reject it. Elaboration can change a consumer's value,
+so the first reported mismatch may be a consumer of the altered definition.
+Control filenames use numbered tags to avoid Windows case collisions between
+`h` and `H`, and between `hChain` and `HChain`.
 
-The preparation validation uses five separate negative controls: replace only
-`partialDensity` by `0`, only `HasDensity` by `True`, only `ValidChain` by
-`True`, only `h` by `0`, or only `H` by `0` in the independent Challenge.
-Each altered Challenge must compile and then fail strict Comparator comparison.
-Elaboration can also change a consumer's value, so the first reported mismatch
-can be that consumer rather than the directly edited definition. These controls
-distinguish body fidelity from mere
-type compatibility. They are private verification artifacts, not submitted
-proof sources or additional mathematical claims.
-
-Lean and the independent kernels check the complete solution export, including
-the used OAI analytic proof terms. The definition comparison and kernel replay
-serve different purposes. Neither is a claim that a hosted Palomar preflight,
-editorial review or registration has already succeeded.
+`scripts/check_fidelity.py` checks literal source extracts, all four statements,
+the 25 local source mappings, the 841 dependency hashes, pins and strict config.
+Full exported-proof replay with Lean and independent kernels additionally
+checks the solution proof terms, including the used OAI uniform zero-exclusion
+theorem. These are separate evidence from hosted Palomar preflight and review.

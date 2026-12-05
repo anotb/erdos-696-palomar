@@ -1,135 +1,146 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
+version: v0.4
 project:
-  name: "Erdős 696: the Formal Conjectures disproof"
-  description: >-
-    A Lean proof that the ratio between the longest congruence chain of divisors
-    and the longest such chain of prime divisors does not tend to infinity in
-    density, in the exact formulation of Formal Conjectures problem 696.
-    The proof adapts David Turturean's known mathematical disproof, supplies
-    proved analytic inputs through a pinned OpenAI formal library, and proves
-    the bridges between the source and external chain and density definitions.
-    It uses a formal theorem asserting uniform exclusion of Landau-Siegel zeros
-    and does not establish the stronger density limit H/h = 2.
+  name: 'Erdős 696: full density limit and normal orders'
+  description: A complete Lean proof of the density limit H(n)/h(n) → 2 and the normal orders h(n) ~ logStar(n)/2
+    and H(n) ~ logStar(n). The development completes the analytic inputs to David Turturean's argument,
+    reconstructs the prime and composite successor estimates, and proves the full result with the exact
+    Formal Conjectures chain and density definitions. The analytic library includes OAI's proved uniform
+    Landau-Siegel-zero exclusion theorem.
   authors:
-    - "Rahil Banthia"
-  license: "Apache-2.0"
+  - Rahil Banthia
+  license: Apache-2.0
   responsible_maintainers:
-    - "Rahil Banthia"
+  - Rahil Banthia
 classification:
-  arxiv: ["math.NT"]
-  msc2020: ["11N37", "11N13"]
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N37
+  - 11N13
 sources:
-  - title: "Normal orders of the chain functions h(n) and H(n)"
-    authors: ["David Turturean"]
-    id: "https://github.com/davidturturean/erdos-696/tree/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3"
-    type: "preprint and Lean formalization"
-    relationship: "adapts"
-    license: "Apache-2.0"
-    note: >-
-      The underlying mathematical disproof and the chain-bound proof development
-      are Turturean's. This project proves only the exact external negation using
-      the upper bound for H and lower bound for h, with analytic inputs discharged.
-      The upstream NOTICE records Claude Opus 4.7 in Claude Code for its formalization.
-  - title: "Formal Conjectures: Erdős problem 696 and set density"
-    id: "https://github.com/google-deepmind/formal-conjectures/tree/7db2ea3b91bfbd0ab620215163e6c488bbb916d5"
-    type: "formal statement library"
-    relationship: "adapts"
-    license: "Apache-2.0"
-    note: >-
-      The target and all five external definitions are retained. No mathematical
-      hypothesis, quantifier, density predicate or chain convention is replaced.
-  - title: "OpenAI math: formal analytic number theory dependencies"
-    id: "https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb"
-    type: "Lean formalization"
-    relationship: "adapts"
-    license: "Apache-2.0"
-    note: >-
-      The Siegel-Walfisz route uses the proved uniform real-zero exclusion
-      OAI.Erdos970.WeightedTorusJets.dirichlet_real_zero_bound. The vendored
-      closure includes pinned and patched PrimeNumberTheoremAnd and
-      AbsorptionCutoff sources and seven new OpenAI StrongPNT patch files.
-      Provenance and license texts are included; no upstream StrongPNT license
-      is asserted.
-  - title: "Erdős problem 696"
-    id: "https://www.erdosproblems.com/696"
-    type: "problem statement"
-    relationship: "background"
+- title: Normal orders of the chain functions h(n) and H(n)
+  authors:
+  - David Turturean
+  id: https://github.com/davidturturean/erdos-696/tree/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3
+  type: preprint and Lean formalization
+  relationship: adapts
+  license: Apache-2.0
+  note: The underlying mathematics and original three-part theorem are Turturean's. This project discharges
+    analytic inputs, adapts the successor consumers, and proves full density formulations using the exact
+    external definitions. The original theorem is renamed turturean_erdos_696 solely to distinguish it
+    from the exact FC negation. The unchanged upstream NOTICE records Claude Opus 4.7 in Claude Code for
+    its formalization.
+- title: 'Formal Conjectures: Erdős problem 696 and set density'
+  id: https://github.com/google-deepmind/formal-conjectures/tree/7db2ea3b91bfbd0ab620215163e6c488bbb916d5
+  type: formal statement library
+  relationship: adapts
+  license: Apache-2.0
+  note: The target and all five external definitions are retained. No mathematical hypothesis, quantifier,
+    density predicate or chain convention is replaced.
+- title: 'OpenAI math: formal analytic number theory dependencies'
+  id: https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+  type: Lean formalization
+  relationship: adapts
+  license: Apache-2.0
+  note: The Siegel-Walfisz route uses the proved uniform real-zero exclusion OAI.Erdos970.WeightedTorusJets.dirichlet_real_zero_bound.
+    The vendored closure includes pinned and patched PrimeNumberTheoremAnd and AbsorptionCutoff sources
+    and seven new OpenAI StrongPNT patch files. Provenance and license texts are included; no upstream
+    StrongPNT license is asserted.
+- title: Erdős problem 696
+  id: https://www.erdosproblems.com/696
+  type: problem statement
+  relationship: background
 related_formalizations:
-  - id: "https://github.com/davidturturean/erdos-696/tree/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3"
-    relationship: "adapts"
-    note: "Reuses the mathematical argument and selected proof modules; narrows the conclusion and discharges used analytic inputs."
+- id: https://github.com/davidturturean/erdos-696/tree/4fa1bf2c6ff6f2e0c7024f814614c7455404fdd3
+  relationship: adapts
+  note: Reuses the mathematical argument and source proof development, discharges the used analytic inputs,
+    and transports the full result to exact FC definitions.
 status:
-  scope: >-
-    Proves Erdos696.erdos_696: not every real M has density one for the set of
-    n with h(n) > 0 and H(n)/h(n) > M. Proves fidelity of all five external
-    definitions and transfers the density convention. Does not prove the limit
-    H/h = 2, nor claim a new mathematical disproof. The formal proof uses OAI's
-    uniform Siegel-zero exclusion although the underlying argument only needs
-    classical Siegel-Walfisz. The independent Challenge's deliberate proof
-    hole is excluded from proof-status counts.
+  scope: 'Proves Erdos696.erdos_696_full_limit: for every ε > 0, the set where h(n) > 0 and |H(n)/h(n)
+    - 2| < ε has natural density one. Proves both normal orders simultaneously, Turturean''s original
+    three-part theorem, and the exact Formal Conjectures negation. All twelve required definition bodies
+    are fixed by strict transitive comparison. Four intentional independent Challenge proof holes state
+    the targets.'
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gpt-6-astra"]
-      framework: "Codex harness in T3 Code"
-      tool_setup: >-
-        AI-assisted Lean proof adaptation, definition and density transport,
-        public-module port, source and license packaging, and tool-driven
-        verification using Lean, Lake, leanexport, Comparator and available
-        independent kernels. Lean jobs were limited to two threads.
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "Windows working host; no GPU used for this preparation"
-      prompting_notes: >-
-        Preserve the exact Formal Conjectures theorem and definitions, discharge
-        used analytic assumptions, identify stronger dependencies explicitly,
-        retain source credit, and distinguish local checks from hosted preflight.
-  spend_usd: "not tracked"
-  notes: >-
-    Rahil Banthia directed the work. Codex agents constructed and checked the
-    adaptation. Separate agents using Claude Opus 5.5, Gemini 4 Neon and
-    gpt-6-astra reviewed the frozen mathematical and formal dependency account.
-    The final submission package was prepared by gpt-6-astra. These are tool
-    roles, not human coauthors. Upstream development roles are credited in
-    the source notices and cited repositories.
+  - method: agent
+    models:
+    - gpt-6-astra
+    - claude-opus-5-5
+    - gemini-4-neon
+    framework: Codex harness, Claude Code and Antigravity through T3 Code
+    tool_setup: AI-assisted Lean proof adaptation, exact definition and density transport, public-module
+      packaging, source and license checks, and verification with Lean, Lake, leanexport, strict Comparator,
+      NanoDa and con-ron. Fresh local project builds use two threads and a hash-checked dependency cache;
+      hosted cold dependency builds are a separate check.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Windows working host; no GPU used for this preparation
+    prompting_notes: Preserve the exact Formal Conjectures theorem and definitions, discharge used analytic
+      assumptions, identify stronger dependencies explicitly, retain source credit, and distinguish local
+      checks from hosted preflight.
+  spend_usd: not tracked
+  notes: Rahil Banthia directed the work and maintains the project. Codex agents constructed the analytic
+    adapters, successor proofs, definition transport and publication package. Codex, Claude and Gemini
+    agents independently reviewed the mathematical development and definition fidelity; Gemini assisted
+    with the exposition. The public package received separate source, metadata and mechanical checks.
+    Upstream development is credited in the source notices.
 fidelity:
-  divergences: >-
-    The advertised external statement and five compared definitions are
-    unchanged. The package deliberately proves a weaker conclusion than
-    Turturean's full asymptotic account. Source hChain/HChain definitions are
-    connected by theorems to the external definitions; the H(1) convention
-    differs and is recorded explicitly. The prime-successor argument uses
-    a log-power estimate rather than claiming the original stronger
-    exponential-error axiom. The formal analytic route additionally relies
-    on OAI's proved uniform exclusion of Siegel zeros.
+  divergences: The five FC definitions, seven required upstream definitions, original three-part mathematical
+    statement and exact FC negation are unchanged. The upstream theorem identifier is renamed to turturean_erdos_696,
+    with references updated and provenance recorded. FC H(1)=1 differs from source HChain(1)=0; bridges
+    and density transport exclude the finite exceptional range explicitly. The full ratio formulation
+    uses strict epsilon bounds and h>0. Prime and composite successor proofs use available log-power and
+    polynomial estimates rather than assuming the source exponential-error input. The formal analytic
+    route uses the proved OAI uniform Landau-Siegel-zero exclusion theorem, stronger than the classical
+    Siegel-Walfisz input needed by the underlying mathematics.
 review:
-  status: "agent-reviewed; no human expert review claimed"
+  status: agent-reviewed; local mechanical verification complete
   reviewers:
-    - "Codex agent (gpt-6-astra)"
-    - "Claude Opus 5.5 agent"
-    - "Gemini 4 Neon agent"
-  notes: >-
-    The frozen proof received agent review of theorem scope, definition and
-    density fidelity, analytic dependencies and verification boundaries.
-    Local compilation and exported-proof checks are mechanical evidence,
-    not human mathematical peer review. Hosted Palomar preflight, editorial
-    review and registration are separate steps and are not claimed here.
+  - Codex (gpt-6-astra)
+  - Claude (claude-opus-5-5)
+  - Gemini (gemini-4-neon)
+  notes: Independent agent reviews examined the complete research development, analytic dependencies,
+    theorem statements and definition fidelity. The public port passed a fresh 25-module build, strict
+    Comparator comparison, twelve well-typed definition-mutation controls, and complete proof replay by
+    Lean, NanoDa and con-ron. These local checks used a source-checked dependency cache and unsandboxed
+    Windows kernels. Hosted Palomar verification is recorded separately at the publication commit.
 alignment:
-  namespace: "Erdos696"
+  namespace: Erdos696
   statements:
-    - source: "Formal Conjectures problem 696 at 7db2ea3b91bfbd0ab620215163e6c488bbb916d5"
-      lean: "Erdos696.erdos_696"
-      module: "MainDisproof"
-      status: "proved"
-      note: "Exact negation; strict transitive Comparator equality checks all five external definition bodies. They are not declared as definition holes."
-acknowledgements: >-
-  David Turturean for the underlying argument and reused proof sources;
-  Formal Conjectures authors for the external statement and definitions;
-  OpenAI math, PrimeNumberTheoremAnd, AbsorptionCutoff and Mathlib contributors;
-  the Math Inc. Gauss-agent credit retained in the OpenAI StrongPNT additions;
+  - source: Turturean original three-part normal-order and ratio theorem; declaration rename only
+    lean: Erdos696.turturean_erdos_696
+    module: Erdos696.Main
+    status: proved
+    note: Strict transitive Comparator checks theorem types and all referenced definition bodies; definition_names
+      is empty.
+  - source: FC density formulation of the known Turturean result, using exact external chain definitions
+    lean: Erdos696.erdos_696_full_limit
+    module: FullLimit
+    status: proved
+    note: Strict transitive Comparator checks theorem types and all referenced definition bodies; definition_names
+      is empty.
+  - source: FC density formulation of the known Turturean result, using exact external chain definitions
+    lean: Erdos696.erdos_696_normal_orders
+    module: FullLimit
+    status: proved
+    note: Strict transitive Comparator checks theorem types and all referenced definition bodies; definition_names
+      is empty.
+  - source: Exact Formal Conjectures problem 696 negation
+    lean: Erdos696.erdos_696
+    module: MainDisproof
+    status: proved
+    note: Strict transitive Comparator checks theorem types and all referenced definition bodies; definition_names
+      is empty.
+acknowledgements: David Turturean for the underlying argument and reused proof sources; Formal Conjectures
+  authors for the external statement and definitions; OpenAI math, PrimeNumberTheoremAnd, AbsorptionCutoff
+  and Mathlib contributors; the Math Inc. Gauss-agent credit retained in the OpenAI StrongPNT additions;
   Lean, Lake, Comparator and independent-kernel developers.

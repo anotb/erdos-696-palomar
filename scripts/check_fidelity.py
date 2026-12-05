@@ -43,19 +43,25 @@ def main():
     config = json.loads((ROOT / 'comparator.json').read_text(encoding='utf-8'))
     assert config['challenge_module'] == 'Challenge'
     assert config['solution_module'] == 'Solution'
-    assert config['theorem_names'] == ['Erdos696.erdos_696']
+    assert config['theorem_names'] == ['Erdos696.turturean_erdos_696',
+        'Erdos696.erdos_696_full_limit', 'Erdos696.erdos_696_normal_orders', 'Erdos696.erdos_696']
     assert config['definition_names'] == [], 'Definitions must not be declared as holes'
     assert set(config['permitted_axioms']) == {'propext', 'Classical.choice', 'Quot.sound'}
     assert 'external_kernels' not in config, 'Only Palomar configures hosted kernels'
     audit = json.loads((ROOT / 'provenance/required-definitions.json').read_text(encoding='utf-8'))
     for record in audit['definitions']:
-        needle = normalized(record['reference_declaration'])
+        needle = record['reference_declaration']
+        assert hashlib.sha256(needle.encode()).hexdigest() == record['reference_sha256_lf']
         for relative in ['Challenge.lean', record['solution_source']]:
-            text = normalized((ROOT / relative).read_text(encoding='utf-8'))
+            text = (ROOT / relative).read_text(encoding='utf-8')
             assert text.count(needle) == 1, (record['name'], relative)
-    target = normalized(audit['theorem_statement'])
-    for relative in ['Challenge.lean', 'MainDisproof.lean']:
-        assert normalized((ROOT / relative).read_text(encoding='utf-8')).count(target) == 1, relative
+    assert len(audit['definitions']) == 12
+    assert [r['name'] for r in audit['theorems']] == config['theorem_names']
+    for record in audit['theorems']:
+        target = record['packaged_statement']
+        assert hashlib.sha256(target.encode()).hexdigest() == record['packaged_sha256_lf']
+        for relative in ['Challenge.lean', record['solution_source']]:
+            assert (ROOT / relative).read_text(encoding='utf-8').count(target) == 1, relative
     mapping = json.loads((ROOT / 'provenance/frozen-source-map.json').read_text(encoding='utf-8'))
     for record in mapping['files']:
         assert sha256_lf(ROOT / record['destination']) == record['packaged_sha256_lf'], record['destination']
@@ -72,7 +78,7 @@ def main():
             if package['type'] == 'git':
                 assert re.fullmatch('[0-9a-f]{40}', package['rev']), package['name']
                 assert package['url'].startswith('https://github.com/'), package['name']
-    print('PASS: exact theorem and all five definition source extracts; 15 local source mappings; '
+    print('PASS: four exact statements and twelve literal definition source extracts; 25 local source mappings; '
           '841 vendored hashes; pinned manifests; strict Comparator configuration.')
 
 if __name__ == '__main__':

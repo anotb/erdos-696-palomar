@@ -7,6 +7,6 @@
     "target": "345689280dd0274c73aa0c032f3513fae16fae94fcc3b5a2a8313f12021d59d4"
   },
   "challenge_sha256_lf": "d4b03bdeb8208b16b034ebe6ec3f319640c7a543834c66c396044726cfa1a489",
-  "applies_to": "Frozen 696-clean/proof/Challenge696.lean, before public-module packaging",
-  "packaged_challenge_sha256_lf": "64eeeeb3042dd4c305318f096e47702c00d6cae80ea6dc48a3f3bd130f9e025b"
+  "applies_to": "Original extracts from accepted 696-clean; full Challenge retains all five literal FC definitions and exact negation and adds the attributed full result",
+  "packaged_challenge_sha256_lf": "4d9151c55255f547607640aa1cd8b841d1e3b8c4748e2a05d35618f3228ef756"
 }

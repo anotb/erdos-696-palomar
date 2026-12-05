@@ -7,7 +7,14 @@
     "Set.HasDensity",
     "Erdos696.ValidChain",
     "Erdos696.h",
-    "Erdos696.H"
+    "Erdos696.H",
+    "Erdos696.IsPrimeChain",
+    "Erdos696.IsDivisorChain",
+    "Erdos696.hChain",
+    "Erdos696.HChain",
+    "Erdos696.iteratedLog",
+    "Erdos696.logStar",
+    "Erdos696.almostAll"
   ],
   "behavior": "Non-target ConstantInfo equality compares definition values transitively. Explicit definition_names are holes and omit value equality.",
   "authoritative_sources": [
@@ -25,5 +32,11 @@
   "pipeline_ref": "PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c24b5f1d249c7ada417b13c4875b126a40b693eb",
   "pipeline_commit": "c24b5f1d249c7ada417b13c4875b126a40b693eb",
   "policy_commit": "bd389d234fd153cc8b94b1721055cc11df37d4ce",
-  "template_commit": "2891de4c48955af824969a263d31b25e7a9a1406"
+  "template_commit": "2891de4c48955af824969a263d31b25e7a9a1406",
+  "theorem_names": [
+    "Erdos696.turturean_erdos_696",
+    "Erdos696.erdos_696_full_limit",
+    "Erdos696.erdos_696_normal_orders",
+    "Erdos696.erdos_696"
+  ]
 }
