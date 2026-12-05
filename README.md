@@ -20,6 +20,7 @@ Turturean's chain argument and original three-part theorem are retained alongsid
 
 ## Read the proof
 
+- [Research report (PDF)](https://github.com/anotb/erdos-696-palomar/releases/download/v0.1.0/erdos696-note.pdf): the analytic reconstruction, definition bridges and verification. [Sources and checksums](https://github.com/anotb/erdos-696-palomar/releases/tag/v0.1.0).
 - [Challenge.lean](Challenge.lean) and [Solution.lean](Solution.lean): all four theorem statements, exact definitions, and the proof entry point.
 - [FullLimit.lean](FullLimit.lean) and [MainDisproof.lean](MainDisproof.lean): the ratio limit, both normal orders, and the exact Formal Conjectures negation.
 - [ReciprocalSW2.lean](ReciprocalSW2.lean): the partial-summation reciprocal estimates behind the analytic reconstruction.
