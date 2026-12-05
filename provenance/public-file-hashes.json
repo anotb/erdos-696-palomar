@@ -1,7 +1,7 @@
 {
   "format": "SHA256 of exact UTF-8 bytes; tree hashes sorted sha256 + two spaces + relative POSIX path + LF",
   "self_excluded": "provenance/public-file-hashes.json",
-  "tree_sha256": "d030a6b2dfbeec65f7bc0716fd7cc0629d77ee8fd722767045d881e3b65f08df",
+  "tree_sha256": "728696af0f65fe090204045846f5a11114f99e2132ae7474ae5537827e57cd29",
   "files": {
     ".gitattributes": "ff8fedf48668fa67249feb86c7d49866bfa190e8a530298140e647e6aecef3d0",
     ".github/workflows/palomar.yml": "dcbfb664bdb872e6ef88e6e824ebf60fb879c85d353a3c9dcab0003800299491",
@@ -903,7 +903,7 @@
     "provenance/required-definitions.json": "8c19defa39ef812ff94b812c162f8f6c6e9fa8cc959d28028dfc4c5daf043677",
     "provenance/strongpnt-patch-additions.json": "d8174105118eb885693aba450dd2bb50b04fd6745d07ce13d725e5ffff76fecd",
     "provenance/theorem-rename.json": "1a9ea13ff38003b41947b8465a5f7e61a70bdcac7eb9d2435a4553ab0ceb8631",
-    "README.md": "5c84ccd645f611211e4c96174a7f146f02a7a743a8f262e01f16d03861537658",
+    "README.md": "00c371ec4f8f1f696f91ab5dc129de8744ecaae1bece46a0d8f53778e45461d5",
     "ReciprocalSW.lean": "7d1494058c6e08cdadacd55e683d6f19bd049f0c43e8653a39f92732e760a721",
     "ReciprocalSW2.lean": "9df92aa6c9bebca571894166b2e682d91348db452dd0badb220b9721626a4efb",
     "scripts/check_fidelity.py": "8895d098db0db352ea863176400868262096b684eb7027ece554e32841b6ce21",
